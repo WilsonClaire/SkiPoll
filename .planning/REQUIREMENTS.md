@@ -20,7 +20,7 @@
 
 ### Letters and word (replace TRIV-01 to TRIV-04 and RACE-03)
 
-- [x] **WORD-01**: Six gates, each giving a letter of the day's word, and none if missed
+- [x] **WORD-01**: Eight gates, each giving a letter of the day's word, and none if missed
 - [x] **WORD-02**: Gates are harder: narrow, spread out, guarded by obstacles, with rising speed
 - [x] **WORD-03**: Every daily course can be skied perfectly
 - [x] **WORD-04**: Player finds an eight-letter word in six guesses, starting from the letters collected

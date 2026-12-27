@@ -35,7 +35,7 @@ describe('one game per day', () => {
   });
   it('ignores damaged data', () => {
     const store = fakeStore();
-    store.setItem('skipoll:word:run', '{broken');
+    store.setItem('skipoll:letters:run', '{broken');
     expect(new DailyRuns(() => store).load(DAY)).toBeNull();
   });
 });

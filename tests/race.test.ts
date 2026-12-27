@@ -16,7 +16,7 @@ describe('daily course', () => {
   });
   it('uses the local calendar date', () => expect(dateKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05'));
 
-  it('offers six letters that are really in the word', () => {
+  it('offers every letter of the word, once each', () => {
     for (const day of days(365)) {
       const { word, gates } = courseFor(day);
       expect(gates).toHaveLength(C.gates);
@@ -25,6 +25,7 @@ describe('daily course', () => {
         expect(left).toContain(letter);
         left.splice(left.indexOf(letter), 1);
       }
+      expect(left).toEqual([]);
     }
   });
 
@@ -35,7 +36,7 @@ describe('daily course', () => {
       if (!course.obstacles.length || !canBeSkied(course)) problems.push(day);
     }
     expect(problems).toEqual([]);
-  });
+  }, 30_000); // Skis 365 courses, which takes longer than the default limit.
 });
 
 describe('skiing', () => {

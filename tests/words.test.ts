@@ -40,9 +40,9 @@ describe('scoreGuess', () => {
 describe('sharing', () => {
   it('shows guesses and letters without giving anything away', () => {
     const text = shareText({ day: '2027-01-01', word: 'mountain', guesses: ['fountain', 'mountain'], letters: 4, streak: 3, link: 'https://example.com/' });
-    expect(text).toBe('SkiPoll 2027-01-01\n⛷️ 4/6 letters · 2/6 guesses · 3-day streak\n⬜🟩🟩🟩🟩🟩🟩🟩\n🟩🟩🟩🟩🟩🟩🟩🟩\nhttps://example.com/');
+    expect(text).toBe('SkiPoll 2027-01-01\n⛷️ 4/8 letters · 2/6 guesses · 3-day streak\n⬜🟩🟩🟩🟩🟩🟩🟩\n🟩🟩🟩🟩🟩🟩🟩🟩\nhttps://example.com/');
   });
   it('shows X when the word was not found', () => {
-    expect(shareText({ day: '2027-01-01', word: 'mountain', guesses: Array(6).fill('fountain'), letters: 0 })).toContain('0/6 letters · X/6 guesses');
+    expect(shareText({ day: '2027-01-01', word: 'mountain', guesses: Array(6).fill('fountain'), letters: 0 })).toContain('0/8 letters · X/6 guesses');
   });
 });

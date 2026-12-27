@@ -15,7 +15,7 @@ interface Saved {
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-const KEY = 'skipoll:word:run';
+const KEY = 'skipoll:letters:run';
 
 /** One game per day, per browser. */
 export class DailyRuns {

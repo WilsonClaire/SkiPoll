@@ -19,7 +19,7 @@ export interface Course {
   finish: number;
 }
 
-/** Six of the word's eight letters are on offer, in a mixed order. */
+/** Each gate holds one of the word's letters, in a mixed order. */
 export function createCourse(day: string, word: string): Course {
   const rng = createRng(`course:${day}`);
   const letters = shuffle(Array.from(word), rng).slice(0, C.gates);
@@ -32,7 +32,7 @@ export function createCourse(day: string, word: string): Course {
   const finish = gates.at(-1)!.z + C.finishAfterLastGate;
 
   // Every course must be possible: throw away any layout
-  // that a simulated skier cannot get down cleanly, collecting all six letters.
+  // that a simulated skier cannot get down cleanly, collecting every letter.
   for (let i = 0; i < 100; i++) {
     const course = { word, gates, obstacles: placeObstacles(gates, rng), finish };
     if (canBeSkied(course)) return course;

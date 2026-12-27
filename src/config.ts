@@ -1,6 +1,7 @@
 /** Every number that changes how the skiing feels. Start here when tuning. */
 export const CONFIG = {
-  gates: 6,
+  /** One for every letter of the word. */
+  gates: 8,
   gateSpacing: 88,
   gateHalfWidth: 2,
   /** How far each side of the middle a gate can be. */

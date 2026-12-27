@@ -31,7 +31,7 @@ body:
     id: result
     attributes:
       label: Their result
-      placeholder: 4/6 letters, 5/6 guesses, 2 crashes
+      placeholder: 5/8 letters, 5/6 guesses, 2 crashes
   - type: dropdown
     id: again
     attributes:

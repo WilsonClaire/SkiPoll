@@ -1,6 +1,6 @@
 # SkiPoll
 
-**Ski six gates, collect six letters, find one hidden word.** One course and one word a day, the same for everyone.
+**Ski eight gates, collect up to eight letters, find one hidden word.** One course and one word a day, the same for everyone.
 
 ![The skier racing toward a gate at sunset](public/og.png)
 
@@ -24,8 +24,8 @@ The first version asked a trivia question at every gate and scored total time. I
 
 | Decision | Alternatives | Why |
 |---|---|---|
-| Letters are in the word, but not placed | Show each letter in its position | Six placed letters would leave two blanks and no puzzle |
-| Six gates, eight letters | A gate for every letter | Even a perfect run leaves something to work out |
+| Letters are in the word, but not placed | Show each letter in its position | Placed letters would spell the word out and leave no puzzle |
+| A gate for every letter | Six gates, leaving two letters unknown | Easier to explain, and a perfect run earns a pure anagram |
 | Score is guesses and letters, not time | Keep the clock | Two small numbers say more: how you skied and how you solved |
 | No letters still gets six guesses | End the run | One bad run should not end the day |
 | Speed builds, gates are narrow and guarded | Uniform difficulty | The skiing has to be hard enough for letters to feel earned |

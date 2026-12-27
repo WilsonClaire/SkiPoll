@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A daily browser game in two halves. Skiing through each of six gates earns a letter from a hidden eight-letter word. At the finish line, the player has six guesses to find it. Everyone gets the same course and word each day and can share letters collected and guesses used.
+A daily browser game in two halves. Skiing through each of eight gates earns a letter from a hidden eight-letter word. At the finish line, the player has six guesses to find it. Everyone gets the same course and word each day and can share letters collected and guesses used.
 
 It is also a portfolio piece: the repo should show product design, PM and coding skills together.
 
@@ -18,7 +18,7 @@ How you ski changes how you solve.
 
 ### Active
 
-- [ ] Six hard gates that each give a letter, then a word puzzle at the finish - Phase 4
+- [ ] Eight hard gates that each give a letter, then a word puzzle at the finish - Phase 4
 
 ### Out of Scope
 
@@ -43,6 +43,7 @@ How you ski changes how you solve.
 | Slow motion at gates, clock running | Owner's choice; keeps momentum | ✓ Owner approved |
 | One run per day per browser, no replays | Owner's choice after playtest; keeps shared times fair | ✓ Built |
 | Letters and a word puzzle replace trivia and time | Owner's idea after playing the live version; more unique | ✓ Built |
+| Eight gates, one per letter | Owner's choice after first trying six | ✓ Built |
 | Letters are in the word but not placed; six guesses | Owner's choice | ✓ Built |
 | Named SkiPoll | Owner's choice | ✓ Done |
 | Same daily course for everyone | Owner's choice; makes shared times comparable | - Pending |

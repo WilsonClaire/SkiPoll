@@ -17,7 +17,7 @@ export interface Stats {
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
-const KEY = 'skipoll:word:history';
+const KEY = 'skipoll:letters:history';
 
 /** Counts calendar days, so daylight saving changes cannot break a streak. */
 export function dayNumber(day: string): number {

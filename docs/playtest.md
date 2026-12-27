@@ -47,6 +47,6 @@ After five sessions, list every problem with the number of people who hit it and
 ## What success looks like
 Decided before testing, so the results cannot move the goal:
 - 4 of 5 finish a run with no help
-- 4 of 5 collect between 2 and 5 letters, so the skiing is neither trivial nor hopeless
+- 4 of 5 collect between 2 and 7 letters, so the skiing is neither trivial nor hopeless
 - 4 of 5 say their skiing made a difference to the puzzle
 - 3 of 5 would play tomorrow
