@@ -37,6 +37,12 @@ button.main:hover { background: #c3162b; }
 #penalty { margin-left: 8px; font-weight: 800; color: #a50f24; }
 #marks { display: flex; gap: 5px; padding-top: 8px; }
 #marks li, #review i { width: 16px; height: 16px; border: 2px solid var(--ink); border-radius: 4px; background: #fff6; }
+/* A shape as well as a color, so results do not depend on seeing red and green. */
+#marks li, #review i { display: grid; place-items: center; font: 800 11px/1 Figtree, system-ui, sans-serif; color: #fff; }
+.right::after { content: "✓"; }
+.wrong::after { content: "✕"; }
+.late::after { content: "!"; color: var(--ink); }
+.missed::after { content: "–"; color: var(--ink); }
 .right { background: var(--right) !important; }
 .wrong { background: var(--red) !important; }
 .late { background: var(--late) !important; }

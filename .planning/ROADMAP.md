@@ -47,7 +47,10 @@ Plans:
   1. Five observed playtests are logged and the top three problems fixed
   2. The game is live on GitHub Pages and redeploys on merge
   3. The README works as a case study
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 03-01: Launch groundwork, going public and playtests
 
 ## Progress
 
@@ -55,4 +58,4 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Playable run | 1/1 | Complete | 2026-12-27 |
 | 2. Daily habit | 1/1 | Complete | 2026-12-27 |
-| 3. Playtest and launch | 0/TBD | Not started | - |
+| 3. Playtest and launch | 0/1 | In progress | - |

@@ -1,8 +1,46 @@
 # SkiTrivia
 
-A daily ski race where every gate asks a trivia question. The slope drops into slow motion while you answer, but the clock keeps running. Everyone gets the same course each day, and your total time is shareable.
+**A daily ski race where every gate asks a trivia question.** One course a day, eight questions, one time to share.
 
-**Status:** Phase 2 of 3 complete. See the [roadmap](.planning/ROADMAP.md).
+![The skier racing toward a gate at sunset](public/og.png)
+
+**Status:** built and ready for playtesting. Not launched yet.
+
+## The idea
+
+Daily games such as Wordle work because everyone faces the same challenge and compares one simple result. Trivia has that social pull too, but it usually means sitting still and tapping answers. SkiTrivia asks whether trivia can feel like a race.
+
+The rule every decision was held to: **a run should feel like a race, not a quiz with skiing in between.**
+
+| The question, in slow motion | The result, ready to share |
+|---|---|
+| <img src="docs/question.png" width="300" alt="A question panel under the skier, who is about to pass a gate"> | <img src="docs/result.png" width="300" alt="The result screen with total time, copy button, streak and recent times"> |
+
+## Decisions that shaped it
+
+| Decision | Alternatives | Why |
+|---|---|---|
+| Slow motion at gates, clock running | Full stop, or steering through answers | Keeps momentum while leaving time to read |
+| A missed gate costs 6s, a wrong answer 4s | Equal penalties | Otherwise skipping questions would be the fastest strategy |
+| One run per day, no replays | Unlimited practice runs | The first version allowed replays. After playing it, the owner removed them so shared times stay fair |
+| Leaving mid-question keeps the clock running | Pause when the tab is hidden | Looking up an answer should never help |
+| Any finished run keeps a streak | Require a minimum score | Hard trivia should not punish someone for showing up |
+| Copy button directly under the time | Below the stats | Adding stats pushed it off the screen, and sharing is the point |
+| Questions in one spreadsheet file | A database or admin page | Anyone can edit it, and tests catch mistakes |
+
+## What was cut
+
+- **Accounts and a leaderboard.** They need a server and cheat prevention. A copied result covers the social part for now. The cost: a private window gets a second run.
+- **Percent right by category.** Interesting, but it crowded the result screen.
+- **Sound.** Not needed to find out whether the idea works.
+
+## What playtesting changed
+
+*Not done yet.* Five sessions are planned using the [playtest guide](docs/playtest.md), with success criteria set in advance. Findings and fixes will go here.
+
+## How it was made
+
+The owner set the concept and direction, and playtested each version. Claude Code wrote the code, the graphics and the draft questions, and recommended several of the details above. Work ran in three phases, each with its own scope, review and pull request. The brief, requirements and decisions are in [`.planning/`](.planning/PROJECT.md).
 
 ## Play it locally
 
@@ -54,8 +92,10 @@ All 120 questions are currently drafts.
 | `src/daily.ts` | Limits each browser to one run per day |
 | `src/history.ts` | Past results, streaks and averages, kept in the browser |
 | `src/scene.ts` | Draws the slope |
+| `.github/workflows/ci.yml` | Tests every push, and publishes `main` once the repo is public |
+| `docs/playtest.md` | How to run a playtest and choose what to fix |
 | `.planning/` | Product brief, requirements, roadmap and current state |
 
 ## Credits
 
-All graphics are drawn by code in `src/scene.ts`; there are no image or sound files. Fonts are [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Figtree](https://fonts.google.com/specimen/Figtree), both under the SIL Open Font License. Code and starter questions were written with Claude Code.
+All graphics are drawn by code in `src/scene.ts`; there is no stock art and no sound. The images in this repo are screenshots of the game. Fonts are [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Figtree](https://fonts.google.com/specimen/Figtree), both under the SIL Open Font License. Code and starter questions were written with Claude Code.

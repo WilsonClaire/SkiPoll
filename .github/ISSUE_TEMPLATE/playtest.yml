@@ -1,0 +1,45 @@
+name: Playtest notes
+description: What happened when one person played
+title: "Playtest: "
+labels: [playtest]
+body:
+  - type: input
+    id: tester
+    attributes:
+      label: Tester
+      description: Use "Tester 1" and so on. Never a real name or contact details.
+      placeholder: Tester 1, plays phone games daily, does not ski
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: iPhone, Safari
+    validations: { required: true }
+  - type: textarea
+    id: saw
+    attributes:
+      label: What you saw
+      description: What they did, in order. Note hesitation, wrong taps and laughs. Leave out your explanations.
+    validations: { required: true }
+  - type: textarea
+    id: said
+    attributes:
+      label: What they said
+      description: Their own words
+  - type: input
+    id: result
+    attributes:
+      label: Their result
+      placeholder: 1:08.2, 5/8 right, 1 crash
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would they play tomorrow?
+      options: ["Yes, without being asked", "Yes, when asked", "Unsure", "No"]
+    validations: { required: true }
+  - type: textarea
+    id: problems
+    attributes:
+      label: Problems, worst first
+      description: One per line. "Stopped them", "slowed them" or "annoyed them"

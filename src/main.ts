@@ -187,7 +187,7 @@ function showStats() {
 }
 
 async function copy() {
-  const text = shareText(day, race.total, race.results, getStats(past.all(), day).streak);
+  const text = shareText(day, race.total, race.results, getStats(past.all(), day).streak, import.meta.env.VITE_SITE_URL);
   try {
     await navigator.clipboard.writeText(text);
     $('copy').textContent = 'Copied';

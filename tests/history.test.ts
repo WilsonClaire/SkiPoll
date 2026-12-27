@@ -32,6 +32,9 @@ it('survives a new visit, keeps the first result of a day and ignores damaged da
   data = '{broken';
   expect(open().all()).toEqual([]);
 });
+it('adds a link when there is one', () => {
+  expect(shareText('2027-01-01', 60, ['right'], 0, 'https://example.com/').split('\n').at(-1)).toBe('https://example.com/');
+});
 it('shares a streak only once there is one', () => {
   expect(shareText('2027-01-01', 60, ['right'], 1)).not.toContain('streak');
   expect(shareText('2027-01-01', 60, ['right'], 4)).toContain('4-day streak');
