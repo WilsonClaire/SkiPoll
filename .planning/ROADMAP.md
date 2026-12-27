@@ -1,0 +1,56 @@
+# Roadmap: Trivia Slalom
+
+## Overview
+
+First prove that a run is fun, then make it worth returning to daily, then put it in front of people and tell the story.
+
+## Phases
+
+- [ ] **Phase 1: Playable run** - One full race with trivia gates, a total time and a copyable result
+- [ ] **Phase 2: Daily habit** - Official runs, streaks and a real question bank
+- [ ] **Phase 3: Playtest and launch** - Fix what real players stumble on, go live, write the case study
+
+## Phase Details
+
+### Phase 1: Playable run
+**Goal**: The owner can play a full race and judge whether the core idea is fun
+**Depends on**: Nothing (first phase)
+**Requirements**: RACE-01, RACE-02, RACE-03, TRIV-01, TRIV-02, TRIV-03, DAY-01, DAY-03
+**Success Criteria** (what must be TRUE):
+  1. A run can be played start to finish on desktop and phone
+  2. Every gate triggers a slow-motion question while the clock keeps running
+  3. The final time equals skiing plus answering plus penalties
+  4. Two people on the same date get an identical course and questions
+  5. Editing the CSV changes the questions, and a malformed row fails the tests
+**Plans**: 1 plan
+
+Plans:
+- [ ] 01-01: Race simulation, question bank, rendering and result screen
+
+### Phase 2: Daily habit
+**Goal**: Shared times are fair, and there is a reason to return tomorrow
+**Depends on**: Phase 1
+**Requirements**: DAY-02, DAY-04, TRIV-04
+**Success Criteria** (what must be TRUE):
+  1. Only the first run of the day can be shared as official
+  2. Streak and past times survive closing the browser
+  3. No question repeats within two weeks
+**Plans**: TBD
+
+### Phase 3: Playtest and launch
+**Goal**: Strangers can play it from a link, and the repo explains the product thinking
+**Depends on**: Phase 2
+**Requirements**: LNCH-01, LNCH-02, LNCH-03
+**Success Criteria** (what must be TRUE):
+  1. Five observed playtests are logged and the top three problems fixed
+  2. The game is live on GitHub Pages and redeploys on merge
+  3. The README works as a case study
+**Plans**: TBD
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. Playable run | 0/1 | Not started | - |
+| 2. Daily habit | 0/TBD | Not started | - |
+| 3. Playtest and launch | 0/TBD | Not started | - |
