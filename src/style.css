@@ -105,6 +105,7 @@ button.main:hover { background: #c3162b; }
 #review i { margin-top: 2px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .row button { flex: 1 1 160px; }
+#fresh { width: 100%; margin: 10px 0 12px; }
 #next { margin: 12px 0; text-align: center; font-weight: 700; }
 #share { width: 100%; margin-bottom: 12px; padding: 10px; border: 2px solid var(--ink); border-radius: 10px; font: inherit; user-select: text; -webkit-user-select: text; }
 

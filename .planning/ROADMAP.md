@@ -7,7 +7,7 @@ First prove that a run is fun, then make it worth returning to daily, then put i
 ## Phases
 
 - [x] **Phase 1: Playable run** - One full race with trivia gates, a total time and a copyable result
-- [ ] **Phase 2: Daily habit** - Streaks, history and a real question bank
+- [x] **Phase 2: Daily habit** - Streaks, history and a real question bank
 - [ ] **Phase 3: Playtest and launch** - Fix what real players stumble on, go live, write the case study
 
 ## Phase Details
@@ -37,7 +37,7 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: History, streaks, difficulty and question bank
+- [x] 02-01: History, streaks, difficulty and question bank
 
 ### Phase 3: Playtest and launch
 **Goal**: Strangers can play it from a link, and the repo explains the product thinking
@@ -54,5 +54,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Playable run | 1/1 | Complete | 2026-12-27 |
-| 2. Daily habit | 0/1 | In review | - |
+| 2. Daily habit | 1/1 | Complete | 2026-12-27 |
 | 3. Playtest and launch | 0/TBD | Not started | - |

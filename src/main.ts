@@ -120,7 +120,7 @@ function handle(events: RaceEvent[]) {
 function finish() {
   mode = 'done';
   $('hud').hidden = $('start').hidden = true;
-  $('next').textContent = `Next course in ${untilTomorrow(new Date())}`;
+  showNext();
   $('toast').classList.remove('on');
   $('total').textContent = formatTime(race.total);
   const parts: [string, number, string][] = [
@@ -154,6 +154,15 @@ function finish() {
   );
   $('done').hidden = false;
   $('done').scrollTop = 0;
+}
+
+/** After midnight the result stays up, so it can still be copied, beside a way to the new course. */
+function showNext() {
+  const now = new Date();
+  const isNewDay = dateKey(now) !== day;
+  $('next').hidden = isNewDay;
+  $('fresh').hidden = !isNewDay;
+  $('next').textContent = `Next course in ${untilTomorrow(now)}`;
 }
 
 function showStats() {
@@ -195,6 +204,7 @@ async function copy() {
 
 $('go').onclick = begin;
 $('copy').onclick = copy;
+$('fresh').onclick = open;
 
 /** Active steering inputs, newest last, so sliding between keys feels right. */
 const held = new Map<string | number, -1 | 1>();
@@ -261,8 +271,8 @@ requestAnimationFrame(frame);
 addEventListener('pagehide', () => mode === 'racing' && runs.save(day, race));
 setInterval(() => {
   if (mode === 'racing') runs.save(day, race);
-  else if (mode !== 'countdown' && dateKey(new Date()) !== day) open();
-  else if (mode === 'done') $('next').textContent = `Next course in ${untilTomorrow(new Date())}`;
+  else if (mode === 'done') showNext();
+  else if (mode === 'start' && dateKey(new Date()) !== day) open();
 }, 1000);
 
 // While developing, run resetToday() in the browser console to play again.

@@ -1,12 +1,12 @@
 ---
 gsd_state_version: '1.0'
-status: executing
+status: planning
 progress:
   total_phases: 3
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 2
-  completed_plans: 1
-  percent: 33
+  completed_plans: 2
+  percent: 67
 ---
 
 # Project State
@@ -16,16 +16,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-27)
 
 **Core value:** A run feels like a race, not a quiz with skiing in between.
-**Current focus:** Phase 2: Daily habit
+**Current focus:** Phase 3: Playtest and launch
 
 ## Current Position
 
-Phase: 2 of 3 (Daily habit)
-Plan: 1 of 1 in current phase
-Status: Built, waiting for owner review
-Last activity: 2026-12-27 - Phase 2 built and tested in a browser
+Phase: 3 of 3 (Playtest and launch)
+Plan: Not planned yet
+Status: Ready to discuss
+Last activity: 2026-12-27 - Phase 2 reviewed and merged
 
-Progress: [███░░░░░░░] 33%
+Progress: [███████░░░] 67%
 
 ## Accumulated Context
 
@@ -44,6 +44,6 @@ See the Key Decisions table in PROJECT.md.
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Task 4 of plan 02-01, the owner review
-Resume file: .planning/phases/02-daily-habit/02-UAT.md
-Next action: Record the owner's review in 02-UAT.md, fix it, close Phase 2, then discuss Phase 3
+Stopped at: Phase 2 complete
+Resume file: None
+Next action: Discuss Phase 3 (five playtests, GitHub Pages, case study README)

@@ -2,7 +2,7 @@
 
 A daily ski race where every gate asks a trivia question. The slope drops into slow motion while you answer, but the clock keeps running. Everyone gets the same course each day, and your total time is shareable.
 
-**Status:** Phase 2 of 3, ready for the owner to review. See the [roadmap](.planning/ROADMAP.md).
+**Status:** Phase 2 of 3 complete. See the [roadmap](.planning/ROADMAP.md).
 
 ## Play it locally
 
