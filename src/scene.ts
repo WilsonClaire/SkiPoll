@@ -7,6 +7,7 @@ const CAMERA_HEIGHT = 3.4;
 const VIEW = 150;
 /** Above this speed the skier tucks and speed lines appear. */
 const FAST = C.startSpeed + 4;
+const GREY = '#7d7494';
 
 const SKY = ['#8f7ccf', '#ff9e8a', '#ffd6a8'] as const;
 const SNOW_FAR = '#ffd9cb';
@@ -231,7 +232,9 @@ export class Scene {
     for (const o of race.course.obstacles)
       add(o.z, () => (o.kind === 'tree' ? this.image(this.tree, o.x, o.z, C.treeHeight) : this.image(this.rock, o.x, o.z, C.rockHeight)));
     race.course.gates.forEach((gate, i) => {
-      add(gate.z, () => this.gate(gate.x, gate.z, i % 2 ? BLUE : RED, race.got[i] ? gate.letter.toUpperCase() : '?', C.gateHalfWidth));
+      const closed = race.closedGate === i;
+      const label = closed ? 'Closed' : race.got[i] ? gate.letter.toUpperCase() : '?';
+      add(gate.z, () => this.gate(gate.x, gate.z, closed ? GREY : i % 2 ? BLUE : RED, label, C.gateHalfWidth));
     });
     add(race.course.finish, () => this.gate(0, race.course.finish, INK, 'Finish', C.pisteHalfWidth));
     add(race.z, () => this.skier(race));

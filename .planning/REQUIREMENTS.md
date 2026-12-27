@@ -22,6 +22,7 @@
 
 - [x] **WORD-01**: Eight gates, each giving a letter of the day's word, and none if missed
 - [x] **WORD-02**: Gates are harder: narrow, spread out, guarded by obstacles, with rising speed
+- [x] **WORD-06**: Two crashes on the way to a gate close it, and its letter is lost
 - [x] **WORD-03**: Every daily course can be skied perfectly
 - [x] **WORD-04**: Player finds an eight-letter word in six guesses, starting from the letters collected
 - [x] **WORD-05**: The score is guesses used and letters collected, with no clock
@@ -71,11 +72,12 @@
 | WORD-03 | Phase 4 | Complete |
 | WORD-04 | Phase 4 | Complete |
 | WORD-05 | Phase 4 | Complete |
+| WORD-06 | Phase 4 | Complete |
 | LNCH-02 | Phase 3 | Pending |
 | LNCH-01 | Phase 3 | Complete |
 | LNCH-03 | Phase 3 | Pending |
 
-**Coverage:** 19 v1 requirements, 19 mapped, 0 unmapped
+**Coverage:** 20 v1 requirements, 20 mapped, 0 unmapped
 
 ---
 *Requirements defined: 2026-12-27*

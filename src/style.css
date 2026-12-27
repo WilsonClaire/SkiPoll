@@ -70,7 +70,7 @@ button.main:hover { background: #c3162b; }
 #keys [data-key=enter], #keys [data-key=backspace] { flex-grow: 1.7; max-width: 72px; font-size: 14px; text-transform: none; }
 
 #toast {
-  position: fixed; left: 50%; top: 74px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 10px 18px;
+  position: fixed; left: 50%; top: 74px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); padding: 10px 18px;
   border-radius: 12px; background: var(--ink); color: #fff; font-weight: 700; opacity: 0; transition: opacity .2s; pointer-events: none;
 }
 #toast.on { opacity: 1; }

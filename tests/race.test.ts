@@ -56,6 +56,21 @@ describe('skiing', () => {
     while (race.got.length < 2) race.step(DT);
     expect(race.letters.slice(0, 3)).toEqual([course.gates[0]!.letter, null, null]);
   });
+  it('closes a gate after two crashes, then starts counting again', () => {
+    const base = courseFor('2027-01-05');
+    const [first, second] = base.gates as [(typeof base.gates)[0], (typeof base.gates)[0]];
+    const rock = (x: number, z: number) => ({ x, z, kind: 'rock' as const });
+    const through = (hits: number[]) => {
+      const race = new Race({ ...base, obstacles: [...hits.map((z) => rock(first.x, z)), rock(second.x, first.z + 40)] });
+      race.x = first.x;
+      while (race.got.length < 1) race.step(DT);
+      race.x = second.x;
+      while (race.got.length < 2) race.step(DT);
+      return race.got;
+    };
+    expect(through([30])).toEqual([true, true]);
+    expect(through([30, 70])).toEqual([false, true]);
+  });
   it('slows down and loses steering in a crash', () => {
     const race = new Race({ ...courseFor('2027-01-05'), obstacles: [{ x: 0, z: 30, kind: 'tree' }] });
     while (!race.crashTimer) race.step(DT);

@@ -1,8 +1,8 @@
 import { CONFIG as C, slopeSpeed } from './config';
 import type { Course } from './course';
 
-export type RaceEvent = { type: 'gate'; gate: number; got: boolean } | { type: 'crash' } | { type: 'finish' };
-export type RaceState = Pick<Race, 'z' | 'x' | 'vx' | 'speed' | 'crashTimer' | 'finished' | 'got'>;
+export type RaceEvent = { type: 'gate'; gate: number; got: boolean } | { type: 'crash'; closed: boolean } | { type: 'finish' };
+export type RaceState = Pick<Race, 'z' | 'x' | 'vx' | 'speed' | 'crashTimer' | 'finished' | 'got' | 'hits' | 'closedGate'>;
 
 /**
  * The skiing with no drawing and no browser APIs, so it can be tested directly.
@@ -16,8 +16,12 @@ export class Race {
   steer = 0;
   crashTimer = 0;
   finished = false;
-  /** For each gate passed so far: did the skier go through it? */
+  /** For each gate passed so far: did the skier get its letter? */
   got: boolean[] = [];
+  /** Crashes since the last gate. */
+  hits = 0;
+  /** The latest gate closed by crashing, or -1. */
+  closedGate = -1;
 
   constructor(readonly course: Course) {}
 
@@ -51,15 +55,19 @@ export class Race {
       if (hit) {
         this.speed *= C.crashSpeed;
         this.crashTimer = C.crashSeconds;
-        events.push({ type: 'crash' });
+        this.hits++;
+        const closed = this.hits === C.hitsToClose && this.got.length < this.course.gates.length;
+        if (closed) this.closedGate = this.got.length;
+        events.push({ type: 'crash', closed });
       }
     }
 
     const gate = this.course.gates[this.got.length];
     if (gate && this.z >= gate.z) {
-      const got = Math.abs(this.x - gate.x) < C.gateHalfWidth;
+      const got = this.closedGate !== this.got.length && Math.abs(this.x - gate.x) < C.gateHalfWidth;
       events.push({ type: 'gate', gate: this.got.length, got });
       this.got.push(got);
+      this.hits = 0;
     }
     if (this.z >= this.course.finish) {
       this.finished = true;
@@ -69,8 +77,8 @@ export class Race {
   }
 
   snapshot(): RaceState {
-    const { z, x, vx, speed, crashTimer, finished, got } = this;
-    return { z, x, vx, speed, crashTimer, finished, got: [...got] };
+    const { z, x, vx, speed, crashTimer, finished, got, hits, closedGate } = this;
+    return { z, x, vx, speed, crashTimer, finished, got: [...got], hits, closedGate };
   }
 
   static restore(course: Course, state: RaceState): Race {

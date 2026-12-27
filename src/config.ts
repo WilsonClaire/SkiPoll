@@ -25,6 +25,8 @@ export const CONFIG = {
   /** A crash cuts speed and locks steering for a moment, which often costs the next gate. */
   crashSpeed: 0.5,
   crashSeconds: 0.7,
+  /** This many crashes on the way to a gate close it, and its letter is lost. */
+  hitsToClose: 2,
 
   guesses: 6,
 } as const;

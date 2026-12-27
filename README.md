@@ -29,6 +29,7 @@ The first version asked a trivia question at every gate and scored total time. I
 | Score is guesses and letters, not time | Keep the clock | Two small numbers say more: how you skied and how you solved |
 | No letters still gets six guesses | End the run | One bad run should not end the day |
 | Speed builds, gates are narrow and guarded | Uniform difficulty | The skiing has to be hard enough for letters to feel earned |
+| Two crashes close the next gate | Only losing speed | Hitting a tree has to cost something the player wants. The first crash is a warning |
 | Every course is skied by the computer first | Trust random placement | A perfect run is always possible, which a year of dates is tested for |
 | Common words as answers, any real word as a guess | One list for both | Nobody should lose to a word they have never seen |
 | Tile shapes differ as well as colors | Color alone | Clues work without telling green from amber |
@@ -60,7 +61,7 @@ npm run dev
 
 Each browser gets one run per day. Closing the page does not reset it: the run or the guesses continue where they stopped. There are no accounts, so a private window or another browser still gets its own run.
 
-While developing, run `resetToday()` in the browser console to play again.
+While developing, run `resetToday()` in the browser console to play again. `npx vite build --mode preview` makes a copy with a replay button, for tuning.
 
 Finishing each day keeps a streak going, whether or not the word was found. Missing a full day ends it. Results are stored only in the player's browser.
 

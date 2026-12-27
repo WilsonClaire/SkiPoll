@@ -77,7 +77,7 @@ function showLetters() {
   const { race } = game;
   $('hud').innerHTML = race.letters
     .map((letter, i) => {
-      const state = letter ? 'near' : i < race.got.length ? 'missed' : '';
+      const state = letter ? 'near' : i < race.got.length || i === race.closedGate ? 'missed' : '';
       return `<li class="${state}" aria-label="${letter ?? (state ? 'missed' : 'not reached')}">${letter ?? (state ? '–' : '')}</li>`;
     })
     .join('');
@@ -85,11 +85,16 @@ function showLetters() {
 
 function handle(events: RaceEvent[]) {
   for (const e of events) {
-    if (e.type === 'crash') toast('Crash!', 'bad');
+    if (e.type === 'crash') {
+      const { hits, got, course } = game.race;
+      const warn = hits === C.hitsToClose - 1 && got.length < course.gates.length;
+      toast(e.closed ? 'Gate closed! No letter.' : warn ? 'Crash! One more closes the gate.' : 'Crash!', 'bad');
+      showLetters();
+    }
     if (e.type === 'gate') {
       showLetters();
       if (e.got) toast(`You got ${game.race.letters[e.gate]!.toUpperCase()}`, 'good');
-      else toast('Missed gate', 'bad');
+      else if (game.race.closedGate !== e.gate) toast('Missed gate', 'bad');
     }
     if (e.type === 'finish') openWord();
   }
@@ -99,6 +104,7 @@ function handle(events: RaceEvent[]) {
 function openWord() {
   mode = 'word';
   $('hud').hidden = true;
+  $('toast').classList.remove('on');
   const letters = collected().sort();
   $('have').textContent = letters.length
     ? `Today's word has ${letters.length === 1 ? 'this letter' : `these ${letters.length} letters`}`
@@ -319,6 +325,16 @@ setInterval(() => {
   else if (mode === 'done') showNext();
   else if (mode === 'start' && dateKey(new Date()) !== day) open();
 }, 1000);
+
+// The preview build, used for tuning, can be replayed. The public build never can.
+if (import.meta.env.MODE === 'preview')
+  for (const id of ['word', 'done']) {
+    const again = document.createElement('button');
+    again.textContent = 'Play again (preview only)';
+    again.style.cssText = 'width:100%;margin-top:12px';
+    again.onclick = () => (runs.clear(), open());
+    $(id).firstElementChild!.append(again);
+  }
 
 // While developing, run resetToday() in the browser console to play again.
 if (import.meta.env.DEV) Object.assign(window, { currentGame: () => game, resetToday: () => (runs.clear(), open()) });
