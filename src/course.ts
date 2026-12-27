@@ -1,4 +1,5 @@
 import { CONFIG as C } from './config';
+import { dayNumber } from './history';
 import { createRng } from './random';
 import { pickQuestions, type GateQuestion, type Question } from './questions';
 
@@ -21,9 +22,9 @@ export interface Course {
 /** Obstacles stay this far from the straight line between gates, so a clean run always exists. */
 export const CLEAR_LINE = 3;
 
-export function createCourse(seed: string, bank: readonly Question[]): Course {
-  const rng = createRng(`course:${seed}`);
-  const questions = pickQuestions(bank, C.gates, createRng(`questions:${seed}`));
+export function createCourse(day: string, bank: readonly Question[]): Course {
+  const rng = createRng(`course:${day}`);
+  const questions = pickQuestions(bank, C.gates, dayNumber(day), createRng(`questions:${day}`));
   let side = rng() < 0.5 ? -1 : 1;
   const gates = questions.map((question, i) => {
     side = -side;

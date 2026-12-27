@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trivia slalom</title>
-<meta name="claude:search" content="A daily ski racing game played in the browser. The player steers a skier down a sunset slope with the arrow keys or by touch and answers a multiple-choice trivia question in slow motion at each of eight gates, with one run allowed per day. Skiing, answering and penalties add up to one total time that can be copied and shared, in the spirit of Wordle and SkiFree.">
+<meta name="claude:search" content="A daily ski racing game played in the browser. The player steers a skier down a sunset slope with the arrow keys or by touch and answers a multiple-choice trivia question in slow motion at each of eight gates, with one run allowed per day. Skiing, answering and penalties add up to one total time that can be copied and shared, with a daily streak and recent times, in the spirit of Wordle and SkiFree.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -29,7 +29,7 @@
 <main id="start">
   <h1>Trivia slalom</h1>
   <div class="sheet">
-    <p id="today"></p>
+    <p><span id="today"></span><span id="streak"></span></p>
     <ul>
       <li><b>Steer</b> with the arrow keys, or hold the left or right side of the slope.</li>
       <li><b>Ski between the poles</b> to get a question. The slope slows down, but the clock doesn't.</li>
@@ -45,12 +45,18 @@
     <h2>Your time</h2>
     <p id="total"></p>
     <div id="split"></div>
-    <ol id="review"></ol>
     <div class="row">
       <button id="copy" class="main">Copy result</button>
     </div>
     <p id="next"></p>
+    <button id="fresh" hidden>Ski today's course</button>
     <textarea id="share" rows="3" readonly hidden aria-label="Result to copy"></textarea>
+    <dl id="stats"></dl>
+    <figure id="recent">
+      <figcaption>Your recent times, shorter is faster</figcaption>
+      <ol></ol>
+    </figure>
+    <ol id="review"></ol>
   </div>
 </section>
 <script type="module" src="/src/main.ts"></script>

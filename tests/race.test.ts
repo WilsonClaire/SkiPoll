@@ -45,7 +45,7 @@ describe('daily course', () => {
 
   it('can be skied cleanly on every day of a year', () => {
     for (let i = 0; i < 365; i++) {
-      const { race, crashes, asked } = ski(createCourse(`day${i}`, bank));
+      const { race, crashes, asked } = ski(createCourse(dateKey(new Date(2027, 0, 1 + i)), bank));
       expect(asked).toBe(C.gates);
       expect(crashes).toBe(0);
       expect(race.penalty).toBe(0);

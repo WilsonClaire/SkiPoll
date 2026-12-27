@@ -16,14 +16,14 @@
 - [x] **TRIV-01**: Each gate shows one question with three answers in slow motion
 - [x] **TRIV-02**: A right answer gives a speed boost; a wrong or late answer adds time and shows the right one
 - [x] **TRIV-03**: Owner can edit questions in one CSV file, and mistakes in it are caught automatically
-- [ ] **TRIV-04**: Bank is large enough that questions do not repeat within two weeks
+- [x] **TRIV-04**: Bank is large enough that questions do not repeat within two weeks
 
 ### Daily
 
 - [x] **DAY-01**: Everyone gets the same course and questions on the same date
 - [x] **DAY-02**: Each browser gets one run per day, with no replays
 - [x] **DAY-03**: Player can copy a spoiler-free result
-- [ ] **DAY-04**: Player can see their streak and past times
+- [x] **DAY-04**: Player can see their streak and past times
 
 ### Launch
 
@@ -56,8 +56,8 @@
 | DAY-01 | Phase 1 | Complete |
 | DAY-03 | Phase 1 | Complete |
 | DAY-02 | Phase 1 | Complete |
-| DAY-04 | Phase 2 | Pending |
-| TRIV-04 | Phase 2 | Pending |
+| DAY-04 | Phase 2 | Complete |
+| TRIV-04 | Phase 2 | Complete |
 | LNCH-02 | Phase 3 | Pending |
 | LNCH-01 | Phase 3 | Pending |
 | LNCH-03 | Phase 3 | Pending |
