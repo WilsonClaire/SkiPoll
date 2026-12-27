@@ -2,6 +2,7 @@ import './style.css';
 import csv from '../questions.csv?raw';
 import { CONFIG as C } from './config';
 import { createCourse } from './course';
+import { DailyRuns, untilTomorrow } from './daily';
 import { loadQuestions } from './questions';
 import { dateKey } from './random';
 import { Race, type GateResult, type RaceEvent } from './race';
@@ -17,8 +18,9 @@ const { questions, problems } = loadQuestions(csv);
 if (problems.length) console.warn('questions.csv:\n' + problems.join('\n'));
 
 const scene = new Scene($<HTMLCanvasElement>('slope'));
+const runs = new DailyRuns(() => localStorage);
 let day = dateKey(new Date());
-let race = new Race(createCourse(day, questions));
+let race = runs.load(day) ?? new Race(createCourse(day, questions));
 let mode: 'start' | 'countdown' | 'racing' | 'done' = 'start';
 let countdown = 0;
 let askedAt = 0;
@@ -26,19 +28,34 @@ let toastTimer = 0;
 
 $('p-wrong').textContent = String(C.wrongPenalty);
 $('p-miss').textContent = String(C.missPenalty);
-$('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+
+/** Shows today's result if the run is used up, or else the start screen. */
+function open() {
+  day = dateKey(new Date());
+  const saved = runs.load(day);
+  race = saved ?? new Race(createCourse(day, questions));
+  scene.reset();
+  if (race.finished) return finish();
+  mode = 'start';
+  $('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  $('go').textContent = saved ? "Continue today's run" : "Start today's run";
+  $('done').hidden = $('hud').hidden = true;
+  $('start').hidden = false;
+}
 
 function begin() {
-  day = dateKey(new Date());
-  race = new Race(createCourse(day, questions));
-  scene.reset();
+  // Read the saved run again: it may have been started or finished in another tab.
+  open();
+  if (race.finished) return;
+  runs.save(day, race);
   held.clear();
   $('start').hidden = $('done').hidden = true;
   $('share').hidden = true;
   $('copy').textContent = 'Copy result';
   $('hud').hidden = false;
-  $('marks').innerHTML = race.course.gates.map(() => '<li></li>').join('');
-  $('penalty').textContent = '';
+  $('marks').innerHTML = race.course.gates.map((_, i) => `<li class="${race.results[i] ?? ''}"></li>`).join('');
+  $('penalty').textContent = race.penalty ? `+${race.penalty}s` : '';
+  $('clock').textContent = formatTime(race.total);
   (document.activeElement as HTMLElement | null)?.blur();
   mode = 'countdown';
   countdown = 2.4;
@@ -77,6 +94,7 @@ function choose(option: number) {
 const NAMES: Record<GateResult, string> = { right: 'Right', wrong: 'Wrong', late: 'Out of time', missed: 'Missed gate' };
 
 function handle(events: RaceEvent[]) {
+  if (events.length) runs.save(day, race);
   for (const e of events) {
     if (e.type === 'question') showQuestion();
     if (e.type === 'crash') toast('Crash! You lost speed.', 'bad');
@@ -95,7 +113,8 @@ function handle(events: RaceEvent[]) {
 
 function finish() {
   mode = 'done';
-  $('hud').hidden = true;
+  $('hud').hidden = $('start').hidden = true;
+  $('next').textContent = `Next course in ${untilTomorrow(new Date())}`;
   $('toast').classList.remove('on');
   $('total').textContent = formatTime(race.total);
   const parts: [string, number, string][] = [
@@ -146,7 +165,6 @@ async function copy() {
 }
 
 $('go').onclick = begin;
-$('again').onclick = begin;
 $('copy').onclick = copy;
 
 /** Active steering inputs, newest last, so sliding between keys feels right. */
@@ -181,7 +199,8 @@ for (const type of ['pointerup', 'pointercancel'] as const)
 let last = performance.now();
 let spare = 0;
 function frame(now: number) {
-  const dt = Math.min(0.25, (now - last) / 1000);
+  const elapsed = (now - last) / 1000;
+  const dt = Math.min(0.25, elapsed);
   last = now;
   if (mode === 'countdown') {
     countdown -= dt;
@@ -189,11 +208,14 @@ function frame(now: number) {
     if (countdown <= 0) {
       mode = 'racing';
       spare = 0;
+      if (race.asking) showQuestion();
     }
   }
   if (mode === 'racing') {
     race.steer = [...held.values()].at(-1) ?? 0;
     spare += dt;
+    // The browser stops drawing hidden tabs. Charge that time, so leaving to look up an answer never helps.
+    if (elapsed > dt) handle(race.wait(elapsed - dt));
     while (spare >= STEP && mode === 'racing') {
       spare -= STEP;
       handle(race.step(STEP));
@@ -204,6 +226,15 @@ function frame(now: number) {
   scene.draw(race, dt);
   requestAnimationFrame(frame);
 }
+open();
 requestAnimationFrame(frame);
 
-if (import.meta.env.DEV) Object.assign(window, { currentRace: () => race });
+addEventListener('pagehide', () => mode === 'racing' && runs.save(day, race));
+setInterval(() => {
+  if (mode === 'racing') runs.save(day, race);
+  else if (mode !== 'countdown' && dateKey(new Date()) !== day) open();
+  else if (mode === 'done') $('next').textContent = `Next course in ${untilTomorrow(new Date())}`;
+}, 1000);
+
+// While developing, run resetToday() in the browser console to play again.
+if (import.meta.env.DEV) Object.assign(window, { currentRace: () => race, resetToday: () => (runs.clear(), open()) });

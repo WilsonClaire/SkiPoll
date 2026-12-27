@@ -228,7 +228,7 @@ export class Scene {
     for (const t of this.forest)
       for (const start of [base, base + lap]) add(t.z + start, () => this.image(this.tree, t.x, t.z + start, t.size));
     for (const o of race.course.obstacles)
-      add(o.z, () => (o.kind === 'tree' ? this.image(this.tree, o.x, o.z, 3.6) : this.image(this.rock, o.x, o.z, 1.3)));
+      add(o.z, () => (o.kind === 'tree' ? this.image(this.tree, o.x, o.z, C.treeHeight) : this.image(this.rock, o.x, o.z, C.rockHeight)));
     race.course.gates.forEach((gate, i) => {
       add(gate.z, () => this.gate(gate.x, gate.z, i % 2 ? BLUE : RED, gate.question.category, C.gateHalfWidth));
     });

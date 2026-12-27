@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Trivia slalom</title>
-<meta name="claude:search" content="A daily ski racing game played in the browser. The player steers a skier down a sunset slope with the arrow keys or by touch and answers a multiple-choice trivia question in slow motion at each of eight gates. Skiing, answering and penalties add up to one total time that can be copied and shared, in the spirit of Wordle and SkiFree.">
+<meta name="claude:search" content="A daily ski racing game played in the browser. The player steers a skier down a sunset slope with the arrow keys or by touch and answers a multiple-choice trivia question in slow motion at each of eight gates, with one run allowed per day. Skiing, answering and penalties add up to one total time that can be copied and shared, in the spirit of Wordle and SkiFree.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
@@ -34,6 +34,7 @@
       <li><b>Steer</b> with the arrow keys, or hold the left or right side of the slope.</li>
       <li><b>Ski between the poles</b> to get a question. The slope slows down, but the clock doesn't.</li>
       <li><b>Wrong or late</b> adds <span id="p-wrong"></span> seconds. <b>Missing a gate</b> adds <span id="p-miss"></span>.</li>
+      <li><b>One run a day.</b> No second tries.</li>
     </ul>
     <button id="go" class="main">Start today's run</button>
   </div>
@@ -47,8 +48,8 @@
     <ol id="review"></ol>
     <div class="row">
       <button id="copy" class="main">Copy result</button>
-      <button id="again">Ski it again</button>
     </div>
+    <p id="next"></p>
     <textarea id="share" rows="3" readonly hidden aria-label="Result to copy"></textarea>
   </div>
 </section>

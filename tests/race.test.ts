@@ -50,7 +50,7 @@ describe('daily course', () => {
       expect(crashes).toBe(0);
       expect(race.penalty).toBe(0);
     }
-    expect(CLEAR_LINE).toBeGreaterThan(1);
+    expect(CLEAR_LINE).toBeGreaterThan(C.obstacleHitRadius);
   });
 });
 

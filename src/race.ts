@@ -8,6 +8,11 @@ export type RaceEvent =
   | { type: 'crash' }
   | { type: 'finish' };
 
+export type RaceState = Pick<
+  Race,
+  'z' | 'x' | 'vx' | 'speed' | 'skiTime' | 'answerTime' | 'crashTimer' | 'asking' | 'finished' | 'questionLeft' | 'results'
+>;
+
 /**
  * The whole race with no drawing and no browser APIs, so it can be tested directly.
  * z runs downhill, x runs across the slope.
@@ -77,7 +82,7 @@ export class Race {
     this.z += this.speed * dt;
 
     if (!this.crashTimer) {
-      const hit = this.course.obstacles.some((o) => o.z > before && o.z <= this.z && Math.abs(o.x - this.x) < 1);
+      const hit = this.course.obstacles.some((o) => o.z > before && o.z <= this.z && Math.abs(o.x - this.x) < C.obstacleHitRadius);
       if (hit) {
         this.speed = C.crashSpeed;
         this.crashTimer = 0.9;
@@ -97,6 +102,24 @@ export class Race {
       events.push({ type: 'finish' });
     }
     return events;
+  }
+
+  /** Time spent away from the page during a question still counts, up to the limit. */
+  wait(seconds: number): RaceEvent[] {
+    if (!this.asking) return [];
+    const spent = Math.min(seconds, this.questionLeft);
+    this.answerTime += spent;
+    this.questionLeft -= spent;
+    return this.questionLeft <= 0 ? this.resolve('late') : [];
+  }
+
+  snapshot(): RaceState {
+    const { z, x, vx, speed, skiTime, answerTime, crashTimer, asking, finished, questionLeft, results } = this;
+    return { z, x, vx, speed, skiTime, answerTime, crashTimer, asking, finished, questionLeft, results: [...results] };
+  }
+
+  static restore(course: Course, state: RaceState): Race {
+    return Object.assign(new Race(course), state);
   }
 
   private resolve(result: GateResult): RaceEvent[] {

@@ -1,31 +1,49 @@
 category,question,answer,wrong1,wrong2
-Math,What is 7 × 8?,56,54,63
-Math,What is half of 150?,75,65,80
-Math,What is 15% of 200?,30,20,35
-Math,What is 12 squared?,144,124,122
-Math,How many sides does a hexagon have?,6,5,8
-Math,What is 100 − 37?,63,73,67
-Science,Which planet is the largest?,Jupiter,Saturn,Neptune
-Science,What is the chemical symbol for gold?,Au,Ag,Go
-Science,Which gas do plants absorb?,Carbon dioxide,Oxygen,Nitrogen
-Science,How many bones does an adult human have?,206,186,226
-Science,What force pulls objects toward Earth?,Gravity,Magnetism,Friction
-Pop culture,Which wizard school does Harry Potter attend?,Hogwarts,Narnia,Rivendell
-Pop culture,What is the name of the snowman in Frozen?,Olaf,Sven,Kristoff
-Pop culture,Which band recorded Abbey Road?,The Beatles,Queen,The Who
-Pop culture,Who is Mario's brother?,Luigi,Wario,Toad
-Pop culture,What color is Pikachu?,Yellow,Blue,Orange
-Geography,What is the capital of Australia?,Canberra,Sydney,Melbourne
-Geography,Which is the largest ocean?,Pacific,Atlantic,Indian
-Geography,Which country is home to Machu Picchu?,Peru,Chile,Mexico
-Geography,Which continent is the Sahara in?,Africa,Asia,Australia
-History,In which year did people first land on the Moon?,1969,1959,1979
-History,Who was the first US president?,George Washington,John Adams,Thomas Jefferson
-History,Which wall came down in 1989?,Berlin Wall,Hadrian's Wall,Great Wall
-Sports,How many players does a soccer team field?,11,9,10
-Sports,How many rings are on the Olympic flag?,5,4,6
-Sports,In which sport can you score a slam dunk?,Basketball,Tennis,Golf
-Food,What is the main ingredient of hummus?,Chickpeas,Lentils,Eggplant
-Food,Which country does sushi come from?,Japan,Thailand,China
-Nature,What is the fastest land animal?,Cheetah,Lion,Ostrich
-Nature,How many legs does a spider have?,8,6,10
+Math,What is 17 × 13?,221,211,231
+Math,What is the square root of 529?,23,27,21
+Math,What is 2 to the 11th power?,2048,1024,4096
+Math,What is 35% of 240?,84,72,96
+Math,What is the next prime number after 89?,97,91,93
+Math,What do a pentagon's interior angles add up to?,540°,360°,720°
+Science,Which element has the symbol W?,Tungsten,Tin,Vanadium
+Science,Which planet has the shortest day?,Jupiter,Mercury,Saturn
+Science,What is the hardest substance in the human body?,Tooth enamel,Femur bone,Cartilage
+Science,Which particle carries the electromagnetic force?,Photon,Gluon,Electron
+Science,Which blood type is the universal red cell donor?,O negative,O positive,AB positive
+Science,Which scale measures how hard a mineral is?,Mohs,Richter,Kelvin
+Geography,What is the capital of Kazakhstan?,Astana,Almaty,Tashkent
+Geography,Which country spans the most time zones?,France,Russia,United States
+Geography,What is the smallest country in mainland Africa?,The Gambia,Lesotho,Rwanda
+Geography,Which river flows through Baghdad?,Tigris,Euphrates,Jordan
+Geography,Which sea has no coastline?,Sargasso Sea,Caspian Sea,Coral Sea
+Geography,What is the deepest lake in the world?,Lake Baikal,Lake Tanganyika,Lake Superior
+History,In which year did Constantinople fall to the Ottomans?,1453,1204,1492
+History,Who was the second person to walk on the Moon?,Buzz Aldrin,Michael Collins,Alan Shepard
+History,Which empire built Machu Picchu?,Inca,Aztec,Maya
+History,Who was the first woman to win a Nobel Prize?,Marie Curie,Bertha von Suttner,Jane Addams
+History,Which treaty ended World War I with Germany?,Versailles,Trianon,Tordesillas
+History,Which ship carried Darwin to the Galápagos?,HMS Beagle,HMS Endeavour,HMS Victory
+Pop culture,Who directed the film Parasite?,Bong Joon-ho,Park Chan-wook,Hirokazu Kore-eda
+Pop culture,Which was the first Pixar feature film?,Toy Story,A Bug's Life,Finding Nemo
+Pop culture,Which artist released the album Lemonade?,Beyoncé,Rihanna,Solange
+Pop culture,Which TV show features Dunder Mifflin?,The Office,30 Rock,Parks and Recreation
+Pop culture,Which band recorded the album Rumours?,Fleetwood Mac,Eagles,ABBA
+Pop culture,Who composed the score for Star Wars?,John Williams,Hans Zimmer,Danny Elfman
+Sports,What is a perfect score in ten-pin bowling?,300,250,270
+Sports,Which country won the first FIFA World Cup?,Uruguay,Brazil,Italy
+Sports,How long is an Olympic swimming pool?,50 m,25 m,100 m
+Sports,Which tennis major is played on clay?,French Open,Wimbledon,US Open
+Sports,Which ski race has the most closely spaced gates?,Slalom,Super-G,Downhill
+Sports,"In golf, what is three under par on one hole?",Albatross,Eagle,Condor
+Arts,Who painted The Night Watch?,Rembrandt,Vermeer,Rubens
+Arts,Who wrote One Hundred Years of Solitude?,García Márquez,Isabel Allende,Jorge Luis Borges
+Arts,Which Shakespeare play features Iago?,Othello,Macbeth,King Lear
+Arts,Who wrote Frankenstein?,Mary Shelley,Bram Stoker,Jane Austen
+Arts,Which museum owns Van Gogh's The Starry Night?,MoMA,The Louvre,Van Gogh Museum
+Arts,Who composed The Four Seasons?,Vivaldi,Bach,Handel
+Nature,What is a group of crows called?,Murder,Parliament,Gaggle
+Nature,How many hearts does an octopus have?,3,1,2
+Nature,Which is the only mammal that can truly fly?,Bat,Flying squirrel,Colugo
+Nature,Which spice comes from crocus flowers?,Saffron,Turmeric,Paprika
+Nature,Which nut is used to make marzipan?,Almond,Hazelnut,Pistachio
+Nature,What is the largest living lizard?,Komodo dragon,Perentie,Green iguana

@@ -14,6 +14,11 @@ export const CONFIG = {
   steerSpeed: 13,
   steerResponse: 7,
 
+  /** Heights are what you see; the hit radius is what you feel. Keep it below CLEAR_LINE in course.ts. */
+  treeHeight: 4.6,
+  rockHeight: 1.9,
+  obstacleHitRadius: 1.3,
+
   /** Slow motion starts this far before the gate. */
   questionDistance: 11,
   slowMotionSpeed: 0.75,
