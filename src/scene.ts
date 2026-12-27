@@ -270,6 +270,8 @@ export class Scene {
       g.fillRect(p.x - s * 0.08, p.y - tall * s, s * 0.16, tall * s);
       g.fillRect(p.x - s * 0.08 + (p === a ? -s * 0.8 : 0), p.y - 1.9 * s, s * 0.96, s * 1.1);
     }
+    // Once the skier is through, only the poles sweep past; the banner would fill the screen.
+    if (z - this.camZ < CAMERA_BACK) return;
     const top = a.y - tall * s;
     const width = b.x - a.x;
     g.fillRect(a.x - s * 0.08, top, width + s * 0.16, s * 1.05);
