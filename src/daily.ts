@@ -10,6 +10,7 @@ export interface DailyRun {
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+// Uses the working title, so results saved before the rename still load.
 const KEY = 'trivia-slalom:run';
 
 export class DailyRuns {

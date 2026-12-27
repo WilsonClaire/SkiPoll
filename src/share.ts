@@ -11,5 +11,5 @@ export function formatTime(seconds: number): string {
 /** Shows how the run went without giving away any question or answer. */
 export function shareText(day: string, total: number, results: readonly GateResult[], streak = 0, link = ''): string {
   const right = results.filter((r) => r === 'right').length;
-  return `Trivia Slalom ${day}\n⛷️ ${formatTime(total)} · ${right}/${results.length} right${streak > 1 ? ` · ${streak}-day streak` : ''}\n${results.map((r) => MARK[r]).join('')}${link ? `\n${link}` : ''}`;
+  return `SkiPoll ${day}\n⛷️ ${formatTime(total)} · ${right}/${results.length} right${streak > 1 ? ` · ${streak}-day streak` : ''}\n${results.map((r) => MARK[r]).join('')}${link ? `\n${link}` : ''}`;
 }

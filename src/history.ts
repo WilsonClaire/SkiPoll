@@ -12,6 +12,7 @@ export interface Stats {
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
+// Uses the working title, so results saved before the rename still load.
 const KEY = 'trivia-slalom:history';
 
 /** Counts calendar days, so daylight saving changes cannot break a streak. */

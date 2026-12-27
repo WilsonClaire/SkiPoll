@@ -79,6 +79,6 @@ describe('sharing', () => {
   });
   it('gives nothing away', () =>
     expect(shareText('2026-12-27', 62.4, ['right', 'wrong', 'missed'])).toBe(
-      'Trivia Slalom 2026-12-27\n⛷️ 1:02.4 · 1/3 right\n🟩🟥⬜',
+      'SkiPoll 2026-12-27\n⛷️ 1:02.4 · 1/3 right\n🟩🟥⬜',
     ));
 });

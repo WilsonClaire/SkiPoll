@@ -1,4 +1,4 @@
-# Roadmap: Trivia Slalom
+# Roadmap: SkiPoll
 
 ## Overview
 

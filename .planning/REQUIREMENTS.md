@@ -1,4 +1,4 @@
-# Requirements: Trivia Slalom
+# Requirements: SkiPoll
 
 **Defined:** 2026-12-27
 **Core Value:** A run feels like a race, not a quiz with skiing in between.

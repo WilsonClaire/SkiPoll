@@ -1,4 +1,4 @@
-# Trivia Slalom (working title)
+# SkiPoll
 
 ## What This Is
 
@@ -44,6 +44,7 @@ A run feels like a race, not a quiz with skiing in between.
 | Slow motion at gates, clock running | Owner's choice; keeps momentum | ✓ Owner approved |
 | One run per day per browser, no replays | Owner's choice after playtest; keeps shared times fair | ✓ Built |
 | General trivia, not logic puzzles | Owner's choice | - Pending |
+| Named SkiPoll | Owner's choice | ✓ Done |
 | Same daily course for everyone | Owner's choice; makes shared times comparable | - Pending |
 | Questions live in one CSV file | Editable in any spreadsheet app | - Pending |
 | Missing a gate costs more than a wrong answer | Otherwise skipping questions is the best strategy | - Pending |

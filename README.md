@@ -1,4 +1,4 @@
-# SkiTrivia
+# SkiPoll
 
 **A daily ski race where every gate asks a trivia question.** One course a day, eight questions, one time to share.
 
@@ -8,7 +8,7 @@
 
 ## The idea
 
-Daily games such as Wordle work because everyone faces the same challenge and compares one simple result. Trivia has that social pull too, but it usually means sitting still and tapping answers. SkiTrivia asks whether trivia can feel like a race.
+Daily games such as Wordle work because everyone faces the same challenge and compares one simple result. Trivia has that social pull too, but it usually means sitting still and tapping answers. SkiPoll asks whether trivia can feel like a race.
 
 The rule every decision was held to: **a run should feel like a race, not a quiz with skiing in between.**
 
