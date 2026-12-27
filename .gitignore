@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+# GSD tooling is installed per machine; project state in .planning/ is committed.
+# Reinstall: npx @opengsd/gsd-core@1.26.0 --claude --local --relative-includes --profile=standard
+.claude/
