@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-12-27)
 Phase: 3 of 3 (Playtest and launch)
 Plan: 1 of 1 in current phase
 Status: In progress
-Last activity: 2026-12-27 - Launch groundwork built
+Last activity: 2026-12-27 - Moved to the SkiPoll repo with a clean history
 
 Progress: [███████░░░] 67%
 
@@ -44,6 +44,6 @@ See the Key Decisions table in PROJECT.md.
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Task 2 of plan 03-01, removing the owner's email before going public
-Resume file: .planning/phases/03-playtest-and-launch/03-CONTEXT.md
-Next action: Do not make the repo public until the owner's email is removed from commits and pull request records
+Stopped at: Task 3 of plan 03-01, going public
+Resume file: .planning/phases/03-playtest-and-launch/03-01-PLAN.md
+Next action: Owner makes the repo public and sets Pages to GitHub Actions, then run the "Test and publish" workflow. After that: question check and playtests
