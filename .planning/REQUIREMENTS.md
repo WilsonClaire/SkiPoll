@@ -27,7 +27,7 @@
 
 ### Launch
 
-- [ ] **LNCH-01**: Game is live on a public URL and redeploys on every merge
+- [x] **LNCH-01**: Game is live on a public URL and redeploys on every merge
 - [ ] **LNCH-02**: Five people have playtested it, and the top three problems are fixed
 - [ ] **LNCH-03**: README tells the product story: problem, decisions, cuts and lessons
 
@@ -59,7 +59,7 @@
 | DAY-04 | Phase 2 | Complete |
 | TRIV-04 | Phase 2 | Complete |
 | LNCH-02 | Phase 3 | Pending |
-| LNCH-01 | Phase 3 | Pending |
+| LNCH-01 | Phase 3 | Complete |
 | LNCH-03 | Phase 3 | Pending |
 
 **Coverage:** 14 v1 requirements, 14 mapped, 0 unmapped

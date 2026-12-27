@@ -4,7 +4,9 @@
 
 ![The skier racing toward a gate at sunset](public/og.png)
 
-**Status:** built and ready for playtesting. Not launched yet.
+### [Play today's course](https://wilsonclaire.github.io/SkiPoll/)
+
+**Status:** live, with playtesting next.
 
 ## The idea
 
@@ -92,7 +94,7 @@ All 120 questions are currently drafts.
 | `src/daily.ts` | Limits each browser to one run per day |
 | `src/history.ts` | Past results, streaks and averages, kept in the browser |
 | `src/scene.ts` | Draws the slope |
-| `.github/workflows/ci.yml` | Tests every push, and publishes `main` once the repo is public |
+| `.github/workflows/ci.yml` | Tests every push, and publishes `main` to the live site |
 | `docs/playtest.md` | How to run a playtest and choose what to fix |
 | `.planning/` | Product brief, requirements, roadmap and current state |
 

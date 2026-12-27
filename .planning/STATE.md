@@ -23,7 +23,7 @@ See: .planning/PROJECT.md (updated 2026-12-27)
 Phase: 3 of 3 (Playtest and launch)
 Plan: 1 of 1 in current phase
 Status: In progress
-Last activity: 2026-12-27 - Moved to the SkiPoll repo with a clean history
+Last activity: 2026-12-27 - Launched on GitHub Pages
 
 Progress: [███████░░░] 67%
 
@@ -44,6 +44,6 @@ See the Key Decisions table in PROJECT.md.
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Task 3 of plan 03-01, going public
-Resume file: .planning/phases/03-playtest-and-launch/03-01-PLAN.md
-Next action: Owner makes the repo public and sets Pages to GitHub Actions, then run the "Test and publish" workflow. After that: question check and playtests
+Stopped at: Task 4 of plan 03-01, question check and playtests. Live at https://wilsonclaire.github.io/SkiPoll/
+Resume file: docs/playtest.md
+Next action: Owner checks questions.csv and runs five playtests, logged as GitHub issues. Then score the problems, fix the top three and update the README

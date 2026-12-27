@@ -20,8 +20,8 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  # Skipped while the repository is private. To go live, make it public and set
-  # Settings > Pages > Source to "GitHub Actions", then run this workflow again.
+  # Needs a public repository with Settings > Pages > Source set to "GitHub Actions".
+  # "Deploy from a branch" would publish the raw source and break the site.
   publish:
     needs: test
     if: github.ref == 'refs/heads/main' && !github.event.repository.private
