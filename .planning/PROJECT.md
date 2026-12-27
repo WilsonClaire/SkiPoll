@@ -16,9 +16,11 @@ How you ski changes how you solve.
 
 - ✓ A full race with steering, slow-motion trivia, one total time and a shareable result - Phase 1
 
+- ✓ Eight hard gates that each give a letter, then a word puzzle at the finish - Phase 4
+
 ### Active
 
-- [ ] Eight hard gates that each give a letter, then a word puzzle at the finish - Phase 4
+- [ ] Five playtests, with the top three problems fixed - Phase 3
 
 ### Out of Scope
 

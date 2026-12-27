@@ -9,7 +9,7 @@ First prove that a run is fun, then make it worth returning to daily, then put i
 - [x] **Phase 1: Playable run** - One full race with trivia gates, a total time and a copyable result
 - [x] **Phase 2: Daily habit** - Streaks, history and a real question bank
 - [ ] **Phase 3: Playtest and launch** - Fix what real players stumble on, go live, write the case study
-- [ ] **Phase 4: Letters and a word** - Replace trivia with letters earned at gates and a word puzzle. Done before the Phase 3 playtests
+- [x] **Phase 4: Letters and a word** - Replace trivia with letters earned at gates and a word puzzle. Done before the Phase 3 playtests
 
 ## Phase Details
 
@@ -62,7 +62,7 @@ Plans:
   2. The computer can ski every course in a year perfectly
   3. The puzzle can be finished on a small phone without scrolling
   4. The shared result shows letters and guesses without giving the word away
-**Plans**: Built directly, awaiting owner review
+**Plans**: Built directly, reviewed by the owner
 
 ## Progress
 
@@ -71,4 +71,4 @@ Plans:
 | 1. Playable run | 1/1 | Complete | 2026-12-27 |
 | 2. Daily habit | 1/1 | Complete | 2026-12-27 |
 | 3. Playtest and launch | 0/1 | In progress | - |
-| 4. Letters and a word | - | In review | - |
+| 4. Letters and a word | - | Complete | 2026-12-27 |
