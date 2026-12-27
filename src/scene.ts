@@ -5,6 +5,8 @@ import type { Race } from './race';
 const CAMERA_BACK = 7;
 const CAMERA_HEIGHT = 3.4;
 const VIEW = 150;
+/** Above this speed the skier tucks and speed lines appear. */
+const FAST = C.startSpeed + 4;
 
 const SKY = ['#8f7ccf', '#ff9e8a', '#ffd6a8'] as const;
 const SNOW_FAR = '#ffd9cb';
@@ -89,7 +91,7 @@ export class Scene {
     for (let z = 0; z < 160; z += 5)
       for (const side of [-1, 1])
         for (const lane of [0, 1])
-          this.forest.push({ x: side * (11.5 + lane * 7 + rng() * 6), z: z + rng() * 4, size: 5 + rng() * 3.5 });
+          this.forest.push({ x: side * (13 + lane * 7 + rng() * 6), z: z + rng() * 4, size: 5 + rng() * 3.5 });
     new ResizeObserver(() => this.resize()).observe(canvas);
     this.resize();
   }
@@ -117,15 +119,14 @@ export class Scene {
   }
 
   draw(race: Race, dt: number) {
-    const slow = race.asking ? C.slowMotionSpeed / C.cruiseSpeed : 1;
     this.camX += (race.x * 0.8 - this.camX) * Math.min(1, dt * 5);
     this.camZ = race.z - CAMERA_BACK;
-    this.updateSnow(race, dt * slow);
+    this.updateSnow(race, dt);
 
     this.sky();
     this.ground();
     this.objects(race);
-    if (race.speed > C.cruiseSpeed + 2 && !race.asking && !this.calm.matches) this.speedLines(race);
+    if (race.speed > FAST && race.z > 0 && !race.finished && !this.calm.matches) this.speedLines(race);
   }
 
   private sky() {
@@ -203,10 +204,10 @@ export class Scene {
     }
     g.globalAlpha = 0.28;
     g.strokeStyle = SHADOW;
-    for (let x = -10; x <= 10; x += 1) {
+    for (let x = -11; x <= 11; x += 1) {
       const a = this.project(x, 0, this.camZ + 1.5);
       const b = this.project(x, 0, this.camZ + 70);
-      g.lineWidth = Math.abs(x) === 10 ? 5 : 1.5;
+      g.lineWidth = Math.abs(x) === 11 ? 5 : 1.5;
       g.beginPath();
       g.moveTo(a.x, a.y);
       g.lineTo(b.x, b.y);
@@ -230,7 +231,7 @@ export class Scene {
     for (const o of race.course.obstacles)
       add(o.z, () => (o.kind === 'tree' ? this.image(this.tree, o.x, o.z, C.treeHeight) : this.image(this.rock, o.x, o.z, C.rockHeight)));
     race.course.gates.forEach((gate, i) => {
-      add(gate.z, () => this.gate(gate.x, gate.z, i % 2 ? BLUE : RED, gate.question.category, C.gateHalfWidth));
+      add(gate.z, () => this.gate(gate.x, gate.z, i % 2 ? BLUE : RED, race.got[i] ? gate.letter.toUpperCase() : '?', C.gateHalfWidth));
     });
     add(race.course.finish, () => this.gate(0, race.course.finish, INK, 'Finish', C.pisteHalfWidth));
     add(race.z, () => this.skier(race));
@@ -314,7 +315,7 @@ export class Scene {
     // Skis stay on the snow and point into the turn; the body leans over them.
     for (const side of [-1, 1]) line(BLUE, 0.15, [side * 0.42 - turn * 0.35, 0.42], [side * 0.24 + turn * 0.6, -0.42]);
     g.rotate(turn * 0.32 + crash);
-    const crouch = race.speed > C.cruiseSpeed + 1 && !race.asking ? 0.16 : 0;
+    const crouch = race.speed > FAST && !race.finished ? 0.16 : 0;
     const hip = -0.8 + crouch;
     const neck = hip - 0.62 + crouch * 0.4;
     for (const side of [-1, 1])
@@ -380,8 +381,8 @@ export class Scene {
     if (this.trail.length > 60) this.trail.shift();
 
     const turn = race.vx / C.steerSpeed;
-    const amount = race.crashTimer > 0.6 ? 6 : Math.abs(turn) > 0.35 ? 2 : 0;
-    if (!race.asking && !race.finished)
+    const amount = race.crashTimer > C.crashSeconds * 0.65 ? 6 : Math.abs(turn) > 0.35 ? 2 : 0;
+    if (!race.finished)
       for (let i = 0; i < amount && this.flakes.length < 160; i++)
         this.flakes.push({
           x: race.x - turn * 0.4 + (Math.random() - 0.5) * 0.6, y: 0.1, z: race.z - 0.2,
@@ -412,7 +413,7 @@ export class Scene {
 
   private speedLines(race: Race) {
     const { g, w, h, horizon } = this;
-    const strength = (race.speed - C.cruiseSpeed) / (C.boostSpeed - C.cruiseSpeed);
+    const strength = (race.speed - FAST) / (C.endSpeed - FAST);
     g.strokeStyle = '#fff';
     g.lineWidth = 3;
     g.globalAlpha = 0.75 * strength;

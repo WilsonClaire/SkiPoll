@@ -1,15 +1,26 @@
-import type { GateResult } from './race';
+import { CONFIG as C } from './config';
+import { scoreGuess, type Mark } from './words';
 
-const MARK: Record<GateResult, string> = { right: '🟩', wrong: '🟥', late: '🟨', missed: '⬜' };
+const SQUARE: Record<Mark, string> = { right: '🟩', near: '🟨', no: '⬜' };
 
-export function formatTime(seconds: number): string {
-  const tenths = Math.round(seconds * 10);
-  const m = Math.floor(tenths / 600);
-  return `${m}:${((tenths % 600) / 10).toFixed(1).padStart(4, '0')}`;
+export interface ShareInput {
+  day: string;
+  word: string;
+  guesses: readonly string[];
+  letters: number;
+  streak?: number;
+  link?: string;
 }
 
-/** Shows how the run went without giving away any question or answer. */
-export function shareText(day: string, total: number, results: readonly GateResult[], streak = 0, link = ''): string {
-  const right = results.filter((r) => r === 'right').length;
-  return `SkiPoll ${day}\n⛷️ ${formatTime(total)} · ${right}/${results.length} right${streak > 1 ? ` · ${streak}-day streak` : ''}\n${results.map((r) => MARK[r]).join('')}${link ? `\n${link}` : ''}`;
+/** Shows how the game went without giving away the word or any letter. */
+export function shareText({ day, word, guesses, letters, streak = 0, link = '' }: ShareInput): string {
+  const solved = guesses.at(-1) === word;
+  return [
+    `SkiPoll ${day}`,
+    `⛷️ ${letters}/${C.gates} letters · ${solved ? guesses.length : 'X'}/${C.guesses} guesses${streak > 1 ? ` · ${streak}-day streak` : ''}`,
+    ...guesses.map((g) => scoreGuess(g, word).map((m) => SQUARE[m]).join('')),
+    link,
+  ]
+    .filter(Boolean)
+    .join('\n');
 }

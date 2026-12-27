@@ -1,30 +1,33 @@
-/** Every number that changes how the game feels. Start here when tuning. */
+/** Every number that changes how the skiing feels. Start here when tuning. */
 export const CONFIG = {
-  gates: 8,
-  gateSpacing: 105,
-  gateHalfWidth: 2.7,
-  pisteHalfWidth: 9,
-  firstGateAt: 95,
-  finishAfterLastGate: 70,
+  gates: 6,
+  gateSpacing: 88,
+  gateHalfWidth: 2,
+  /** How far each side of the middle a gate can be. */
+  gateMinOffset: 3,
+  gateMaxOffset: 7,
+  pisteHalfWidth: 10,
+  firstGateAt: 100,
+  finishAfterLastGate: 60,
 
-  cruiseSpeed: 27,
-  boostSpeed: 40,
-  crashSpeed: 6,
-  acceleration: 11,
-  steerSpeed: 13,
+  /** Speed climbs steadily from the first of these to the second. */
+  startSpeed: 26,
+  endSpeed: 40,
+  acceleration: 12,
+  steerSpeed: 15,
   steerResponse: 7,
 
-  /** Heights are what you see; the hit radius is what you feel. Keep it below CLEAR_LINE in course.ts. */
+  /** Heights are what you see; the hit radius is what you feel. */
   treeHeight: 4.6,
   rockHeight: 1.9,
   obstacleHitRadius: 1.3,
+  /** A crash cuts speed and locks steering for a moment, which often costs the next gate. */
+  crashSpeed: 0.5,
+  crashSeconds: 0.7,
 
-  /** Slow motion starts this far before the gate. */
-  questionDistance: 11,
-  slowMotionSpeed: 0.75,
-  answerSeconds: 10,
-
-  wrongPenalty: 4,
-  /** Must stay above wrongPenalty, or skipping gates becomes the best strategy. */
-  missPenalty: 6,
+  guesses: 6,
 } as const;
+
+/** The speed the slope pulls you to, at a point between the start (0) and finish (1). */
+export const slopeSpeed = (progress: number) =>
+  CONFIG.startSpeed + (CONFIG.endSpeed - CONFIG.startSpeed) * Math.min(1, Math.max(0, progress));

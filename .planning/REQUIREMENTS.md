@@ -1,7 +1,7 @@
 # Requirements: SkiPoll
 
 **Defined:** 2026-12-27
-**Core Value:** A run feels like a race, not a quiz with skiing in between.
+**Core Value:** How you ski changes how you solve.
 
 ## v1 Requirements
 
@@ -17,6 +17,14 @@
 - [x] **TRIV-02**: A right answer gives a speed boost; a wrong or late answer adds time and shows the right one
 - [x] **TRIV-03**: Owner can edit questions in one CSV file, and mistakes in it are caught automatically
 - [x] **TRIV-04**: Bank is large enough that questions do not repeat within two weeks
+
+### Letters and word (replace TRIV-01 to TRIV-04 and RACE-03)
+
+- [x] **WORD-01**: Six gates, each giving a letter of the day's word, and none if missed
+- [x] **WORD-02**: Gates are harder: narrow, spread out, guarded by obstacles, with rising speed
+- [x] **WORD-03**: Every daily course can be skied perfectly
+- [x] **WORD-04**: Player finds an eight-letter word in six guesses, starting from the letters collected
+- [x] **WORD-05**: The score is guesses used and letters collected, with no clock
 
 ### Daily
 
@@ -58,11 +66,16 @@
 | DAY-02 | Phase 1 | Complete |
 | DAY-04 | Phase 2 | Complete |
 | TRIV-04 | Phase 2 | Complete |
+| WORD-01 | Phase 4 | Complete |
+| WORD-02 | Phase 4 | Complete |
+| WORD-03 | Phase 4 | Complete |
+| WORD-04 | Phase 4 | Complete |
+| WORD-05 | Phase 4 | Complete |
 | LNCH-02 | Phase 3 | Pending |
 | LNCH-01 | Phase 3 | Complete |
 | LNCH-03 | Phase 3 | Pending |
 
-**Coverage:** 14 v1 requirements, 14 mapped, 0 unmapped
+**Coverage:** 19 v1 requirements, 19 mapped, 0 unmapped
 
 ---
 *Requirements defined: 2026-12-27*

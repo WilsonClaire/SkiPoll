@@ -1,19 +1,23 @@
+import { CONFIG as C } from './config';
+
 export interface DayResult {
   day: string;
-  total: number;
-  right: number;
+  solved: boolean;
+  guesses: number;
+  letters: number;
 }
 export interface Stats {
   streak: number;
-  runs: number;
-  best: number;
-  average: number;
-  recent: DayResult[];
+  played: number;
+  solved: number;
+  /** Average letters collected per run. */
+  letters: number;
+  /** How many games were solved in 1, 2, 3... guesses. */
+  spread: number[];
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem'>;
-// Uses the working title, so results saved before the rename still load.
-const KEY = 'trivia-slalom:history';
+const KEY = 'skipoll:word:history';
 
 /** Counts calendar days, so daylight saving changes cannot break a streak. */
 export function dayNumber(day: string): number {
@@ -21,7 +25,7 @@ export function dayNumber(day: string): number {
   return Math.round(Date.UTC(y, m - 1, d) / 86400000);
 }
 
-/** Every finished run, one per day, kept in this browser. */
+/** Every finished game, one per day, kept in this browser. */
 export class History {
   private memory: DayResult[] = [];
   constructor(private store: () => Store) {}
@@ -31,7 +35,8 @@ export class History {
       const saved: unknown = JSON.parse(this.store().getItem(KEY) ?? 'null');
       if (Array.isArray(saved))
         this.memory = saved.filter(
-          (r): r is DayResult => /^\d{4}-\d\d-\d\d$/.test(r?.day) && Number.isFinite(r.total) && Number.isFinite(r.right),
+          (r): r is DayResult =>
+            /^\d{4}-\d\d-\d\d$/.test(r?.day) && typeof r.solved === 'boolean' && Number.isInteger(r.guesses) && Number.isInteger(r.letters),
         );
     } catch {
       /* storage is blocked or damaged: use what this visit knows */
@@ -52,19 +57,19 @@ export class History {
   }
 }
 
-/** A streak is alive if the last finished run was today or yesterday. */
+/** Finishing keeps a streak alive, solved or not. It ends once a full day is missed. */
 export function getStats(results: readonly DayResult[], today: string): Stats {
   const days = new Set(results.map((r) => dayNumber(r.day)));
   let day = dayNumber(today);
   if (!days.has(day)) day--;
   let streak = 0;
   while (days.has(day - streak)) streak++;
-  const totals = results.map((r) => r.total);
+  const solved = results.filter((r) => r.solved);
   return {
     streak,
-    runs: results.length,
-    best: totals.length ? Math.min(...totals) : 0,
-    average: totals.length ? totals.reduce((a, b) => a + b, 0) / totals.length : 0,
-    recent: results.slice(-7),
+    played: results.length,
+    solved: solved.length,
+    letters: results.length ? results.reduce((sum, r) => sum + r.letters, 0) / results.length : 0,
+    spread: Array.from({ length: C.guesses }, (_, i) => solved.filter((r) => r.guesses === i + 1).length),
   };
 }

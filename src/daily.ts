@@ -1,26 +1,31 @@
 import type { Course } from './course';
 import { Race, type RaceState } from './race';
 
-/** One run per day, per browser. The course is saved too, so later question edits cannot change a run. */
-export interface DailyRun {
+/** Today's game: the ski run, then the guesses made at the finish line. */
+export interface Game {
+  race: Race;
+  guesses: string[];
+}
+/** The course is saved too, so later changes to the game cannot alter a run in progress. */
+interface Saved {
   day: string;
   course: Course;
   state: RaceState;
-  savedAt: number;
+  guesses: string[];
 }
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
-// Uses the working title, so results saved before the rename still load.
-const KEY = 'trivia-slalom:run';
+const KEY = 'skipoll:word:run';
 
+/** One game per day, per browser. */
 export class DailyRuns {
   /** Keeps the limit for this visit even where the browser blocks storage. */
   private memory: string | null = null;
   constructor(private store: () => Store) {}
 
-  save(day: string, race: Race, now = Date.now()) {
-    const run: DailyRun = { day, course: race.course, state: race.snapshot(), savedAt: now };
-    this.memory = JSON.stringify(run);
+  save(day: string, { race, guesses }: Game) {
+    const saved: Saved = { day, course: race.course, state: race.snapshot(), guesses };
+    this.memory = JSON.stringify(saved);
     try {
       this.store().setItem(KEY, this.memory);
     } catch {
@@ -28,8 +33,7 @@ export class DailyRuns {
     }
   }
 
-  /** Today's run, finished or not. Reading time counts even if the page was closed during a question. */
-  load(day: string, now = Date.now()): Race | null {
+  load(day: string): Game | null {
     let raw = this.memory;
     try {
       raw = this.store().getItem(KEY) ?? raw;
@@ -37,11 +41,9 @@ export class DailyRuns {
       /* storage is blocked */
     }
     try {
-      const run = JSON.parse(raw ?? 'null') as DailyRun | null;
-      if (run?.day !== day) return null;
-      const race = Race.restore(run.course, run.state);
-      if (race.asking) race.wait(Math.max(0, now - run.savedAt) / 1000);
-      return race;
+      const saved = JSON.parse(raw ?? 'null') as Saved | null;
+      if (saved?.day !== day) return null;
+      return { race: Race.restore(saved.course, saved.state), guesses: saved.guesses };
     } catch {
       return null;
     }

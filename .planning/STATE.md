@@ -2,11 +2,11 @@
 gsd_state_version: '1.0'
 status: executing
 progress:
-  total_phases: 3
+  total_phases: 4
   completed_phases: 2
   total_plans: 3
   completed_plans: 2
-  percent: 67
+  percent: 50
 ---
 
 # Project State
@@ -15,17 +15,16 @@ progress:
 
 See: .planning/PROJECT.md (updated 2026-12-27)
 
-**Core value:** A run feels like a race, not a quiz with skiing in between.
-**Current focus:** Phase 3: Playtest and launch
+**Core value:** How you ski changes how you solve.
+**Current focus:** Phase 4: Letters and a word
 
 ## Current Position
 
-Phase: 3 of 3 (Playtest and launch)
-Plan: 1 of 1 in current phase
-Status: In progress
-Last activity: 2026-12-27 - Launched on GitHub Pages
+Phase: 4 of 4 (Letters and a word), before the Phase 3 playtests
+Status: Built, awaiting owner review
+Last activity: 2026-12-27 - Replaced trivia with letters and a word puzzle
 
-Progress: [███████░░░] 67%
+Progress: [█████░░░░░] 50%
 
 ## Accumulated Context
 
@@ -35,7 +34,7 @@ See the Key Decisions table in PROJECT.md.
 
 ### Pending Todos
 
-- Owner to check, edit or replace the draft questions in questions.csv
+- Owner to judge how hard the gates and words feel
 
 ### Blockers/Concerns
 
@@ -44,6 +43,6 @@ See the Key Decisions table in PROJECT.md.
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Task 4 of plan 03-01, question check and playtests. Live at https://wilsonclaire.github.io/SkiPoll/
-Resume file: docs/playtest.md
-Next action: Owner checks questions.csv and runs five playtests, logged as GitHub issues. Then score the problems, fix the top three and update the README
+Stopped at: Phase 4 built on branch claude/v2-word-race. The live site still has the trivia version
+Resume file: README.md
+Next action: Owner plays it. Tune src/config.ts if needed, merge to main to publish, then run the Phase 3 playtests

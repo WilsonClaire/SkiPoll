@@ -1,39 +1,44 @@
 # SkiPoll
 
-**A daily ski race where every gate asks a trivia question.** One course a day, eight questions, one time to share.
+**Ski six gates, collect six letters, find one hidden word.** One course and one word a day, the same for everyone.
 
 ![The skier racing toward a gate at sunset](public/og.png)
 
 ### [Play today's course](https://wilsonclaire.github.io/SkiPoll/)
 
-**Status:** live, with playtesting next.
-
 ## The idea
 
-Daily games such as Wordle work because everyone faces the same challenge and compares one simple result. Trivia has that social pull too, but it usually means sitting still and tapping answers. SkiPoll asks whether trivia can feel like a race.
+Daily word games give everyone the same start. SkiPoll makes you earn yours. Each gate you ski through gives you a letter from the day's eight-letter word, so a good run makes the puzzle easier and a bad one leaves you guessing.
 
-The rule every decision was held to: **a run should feel like a race, not a quiz with skiing in between.**
+The rule every decision was held to: **how you ski should change how you solve.**
 
-| The question, in slow motion | The result, ready to share |
+| At the finish line | The result, ready to share |
 |---|---|
-| <img src="docs/question.png" width="300" alt="A question panel under the skier, who is about to pass a gate"> | <img src="docs/result.png" width="300" alt="The result screen with total time, copy button, streak and recent times"> |
+| <img src="docs/word.png" width="300" alt="Collected letters above a grid of guesses and an on-screen keyboard"> | <img src="docs/result.png" width="300" alt="The result screen with guesses used, letters collected, a copy button and stats"> |
+
+## The change of direction
+
+The first version asked a trivia question at every gate and scored total time. It worked, and it went live. But the two halves only met on the clock: knowing an answer did not change the skiing, and skiing well did not change the questions. After playing it, the owner replaced trivia with letters, so the first half now feeds the second. The trivia version is in the [project history](https://github.com/WilsonClaire/SkiPoll/tree/0be583a).
 
 ## Decisions that shaped it
 
 | Decision | Alternatives | Why |
 |---|---|---|
-| Slow motion at gates, clock running | Full stop, or steering through answers | Keeps momentum while leaving time to read |
-| A missed gate costs 6s, a wrong answer 4s | Equal penalties | Otherwise skipping questions would be the fastest strategy |
-| One run per day, no replays | Unlimited practice runs | The first version allowed replays. After playing it, the owner removed them so shared times stay fair |
-| Leaving mid-question keeps the clock running | Pause when the tab is hidden | Looking up an answer should never help |
-| Any finished run keeps a streak | Require a minimum score | Hard trivia should not punish someone for showing up |
-| Copy button directly under the time | Below the stats | Adding stats pushed it off the screen, and sharing is the point |
-| Questions in one spreadsheet file | A database or admin page | Anyone can edit it, and tests catch mistakes |
+| Letters are in the word, but not placed | Show each letter in its position | Six placed letters would leave two blanks and no puzzle |
+| Six gates, eight letters | A gate for every letter | Even a perfect run leaves something to work out |
+| Score is guesses and letters, not time | Keep the clock | Two small numbers say more: how you skied and how you solved |
+| No letters still gets six guesses | End the run | One bad run should not end the day |
+| Speed builds, gates are narrow and guarded | Uniform difficulty | The skiing has to be hard enough for letters to feel earned |
+| Every course is skied by the computer first | Trust random placement | A perfect run is always possible, which a year of dates is tested for |
+| Common words as answers, any real word as a guess | One list for both | Nobody should lose to a word they have never seen |
+| Tile shapes differ as well as colors | Color alone | Clues work without telling green from amber |
+| One run per day, no replays | Unlimited practice | Keeps shared results fair |
 
 ## What was cut
 
+- **Trivia, the clock and time penalties.** See above. The 120 questions stay in the project history.
 - **Accounts and a leaderboard.** They need a server and cheat prevention. A copied result covers the social part for now. The cost: a private window gets a second run.
-- **Percent right by category.** Interesting, but it crowded the result screen.
+- **Hiding the answers.** The word list is in this repo and in the page, so a determined player can look. That is a fair trade for having no server.
 - **Sound.** Not needed to find out whether the idea works.
 
 ## What playtesting changed
@@ -42,7 +47,7 @@ The rule every decision was held to: **a run should feel like a race, not a quiz
 
 ## How it was made
 
-The owner set the concept and direction, and playtested each version. Claude Code wrote the code, the graphics and the draft questions, and recommended several of the details above. Work ran in three phases, each with its own scope, review and pull request. The brief, requirements and decisions are in [`.planning/`](.planning/PROJECT.md).
+The owner set the concept and direction, and playtested each version. Claude Code wrote the code, the graphics and the word picks, and recommended several of the details above. Work runs in phases, each with its own scope and review. The brief, requirements and decisions are in [`.planning/`](.planning/PROJECT.md).
 
 ## Play it locally
 
@@ -51,48 +56,34 @@ npm install
 npm run dev
 ```
 
-## How a run is scored
-
-Total time = skiing + answering + penalties. A right answer gives a speed boost, a wrong or late one adds 4 seconds, and a missed gate adds 6. Missing costs more so that guessing always beats skipping.
-
 ## One run a day
 
-Each browser gets one run per day. Closing the page does not reset it: an interrupted run continues where it stopped, and the clock keeps counting if you leave during a question. There are no accounts, so a private window or another browser still gets its own run.
+Each browser gets one run per day. Closing the page does not reset it: the run or the guesses continue where they stopped. There are no accounts, so a private window or another browser still gets its own run.
 
 While developing, run `resetToday()` in the browser console to play again.
 
-## Streaks
+Finishing each day keeps a streak going, whether or not the word was found. Missing a full day ends it. Results are stored only in the player's browser.
 
-Finishing a run each day keeps the streak going, however slow it was. Missing a full day ends it. Results are stored only in the player's browser.
+## Change the words
 
-## Write questions
+[`src/words/answers.txt`](src/words/answers.txt) holds the daily words in order, one per day. **It is a spoiler.** Add new eight-letter words at the end, so days already planned stay the same. `npm test` catches repeats and wrong lengths.
 
-Edit [`questions.csv`](questions.csv) in any spreadsheet app and export it as CSV.
+`src/words/allowed.txt` holds every word accepted as a guess.
 
-| Column | What goes in it |
-|---|---|
-| `category` | One of the existing categories, or a new one |
-| `question` | Up to 60 characters |
-| `answer`, `wrong1`, `wrong2` | Up to 20 characters each |
-| `difficulty` | 1 easy, 2 medium, 3 hard |
-| `status` | `draft` until someone has checked it, then `approved`. Both are playable |
+## Tune the skiing
 
-Run `npm test` after editing. It points to the line of any mistake, and names any category too small to go two weeks without a repeat. With 8 categories, each needs at least 15 questions.
-
-Changing the file reshuffles the upcoming days, including today for anyone who has not started. Add questions in batches rather than one at a time.
-
-All 120 questions are currently drafts.
+Every number is in [`src/config.ts`](src/config.ts): speed, gate width, how hard a crash hits. If a change makes any day in a year impossible to ski perfectly, the tests fail.
 
 ## Where things are
 
 | File | What it does |
 |---|---|
 | `src/config.ts` | Every number that changes how the game feels |
-| `src/race.ts` | Race rules and timing, with no drawing, so they can be tested |
-| `src/course.ts` | Builds the day's course from the date |
-| `src/questions.ts` | Reads, checks and picks questions |
+| `src/race.ts` | Skiing rules, with no drawing, so they can be tested |
+| `src/course.ts` | Builds the day's course and proves it can be skied |
+| `src/words.ts` | Picks the day's word and marks guesses |
 | `src/daily.ts` | Limits each browser to one run per day |
-| `src/history.ts` | Past results, streaks and averages, kept in the browser |
+| `src/history.ts` | Past results and streaks, kept in the browser |
 | `src/scene.ts` | Draws the slope |
 | `.github/workflows/ci.yml` | Tests every push, and publishes `main` to the live site |
 | `docs/playtest.md` | How to run a playtest and choose what to fix |
@@ -100,4 +91,4 @@ All 120 questions are currently drafts.
 
 ## Credits
 
-All graphics are drawn by code in `src/scene.ts`; there is no stock art and no sound. The images in this repo are screenshots of the game. Fonts are [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Figtree](https://fonts.google.com/specimen/Figtree), both under the SIL Open Font License. Code and starter questions were written with Claude Code.
+All graphics are drawn by code in `src/scene.ts`; there is no stock art and no sound. The images in this repo are screenshots of the game. Fonts are [Lilita One](https://fonts.google.com/specimen/Lilita+One) and [Figtree](https://fonts.google.com/specimen/Figtree), both under the SIL Open Font License. The accepted guesses come from [SCOWL](http://wordlist.aspell.net/) by Kevin Atkinson, used under [its license](public/scowl-license.txt). Code was written with Claude Code.

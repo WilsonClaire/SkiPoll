@@ -1,84 +1,67 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { CONFIG as C } from '../src/config';
-import { CLEAR_LINE, createCourse, type Course } from '../src/course';
-import { loadQuestions } from '../src/questions';
+import { canBeSkied, createCourse } from '../src/course';
 import { dateKey } from '../src/random';
 import { Race } from '../src/race';
-import { formatTime, shareText } from '../src/share';
+import { wordFor } from '../src/words';
 
-const bank = loadQuestions(readFileSync('questions.csv', 'utf8')).questions;
 const DT = 1 / 120;
-
-/** Follows the line between gates and takes `think` seconds over each answer. */
-function ski(course: Course, opts: { think?: number; pick?: 'right' | 'wrong'; steer?: boolean } = {}) {
-  const { think = 2, pick = 'right', steer = true } = opts;
-  const race = new Race(course);
-  let elapsed = 0;
-  let crashes = 0;
-  let asked = 0;
-  while (!race.finished && elapsed < 600) {
-    const gate = course.gates[race.gateIndex];
-    if (race.asking) {
-      if (C.answerSeconds - race.questionLeft >= think)
-        race.answer((gate!.question.correct + (pick === 'right' ? 0 : 1)) % 3);
-    } else if (steer && gate) {
-      const from = course.gates[race.gateIndex - 1] ?? { z: 0, x: 0 };
-      const t = Math.min(1, (race.z + 4 - from.z) / (gate.z - from.z));
-      race.steer = Math.max(-1, Math.min(1, from.x + (gate.x - from.x) * t - race.x));
-    }
-    for (const e of race.step(DT)) {
-      if (e.type === 'crash') crashes++;
-      if (e.type === 'question') asked++;
-    }
-    elapsed += DT;
-  }
-  return { race, elapsed, crashes, asked };
-}
+const days = (n: number) => Array.from({ length: n }, (_, i) => dateKey(new Date(2027, 0, 1 + i)));
+const courseFor = (day: string) => createCourse(day, wordFor(day));
 
 describe('daily course', () => {
-  it('is identical for the same date and different the next day', () => {
-    expect(createCourse('2026-12-27', bank)).toEqual(createCourse('2026-12-27', bank));
-    expect(createCourse('2026-12-27', bank)).not.toEqual(createCourse('2026-12-28', bank));
+  it('is the same for everyone on a date and different the next day', () => {
+    expect(courseFor('2027-01-05')).toEqual(courseFor('2027-01-05'));
+    expect(courseFor('2027-01-05')).not.toEqual(courseFor('2027-01-06'));
   });
   it('uses the local calendar date', () => expect(dateKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05'));
 
-  it('can be skied cleanly on every day of a year', () => {
-    for (let i = 0; i < 365; i++) {
-      const { race, crashes, asked } = ski(createCourse(dateKey(new Date(2027, 0, 1 + i)), bank));
-      expect(asked).toBe(C.gates);
-      expect(crashes).toBe(0);
-      expect(race.penalty).toBe(0);
+  it('offers six letters that are really in the word', () => {
+    for (const day of days(365)) {
+      const { word, gates } = courseFor(day);
+      expect(gates).toHaveLength(C.gates);
+      const left = Array.from(word);
+      for (const { letter } of gates) {
+        expect(left).toContain(letter);
+        left.splice(left.indexOf(letter), 1);
+      }
     }
-    expect(CLEAR_LINE).toBeGreaterThan(C.obstacleHitRadius);
+  });
+
+  it('can be skied perfectly on every day of a year, and always has obstacles', () => {
+    const problems: string[] = [];
+    for (const day of days(365)) {
+      const course = courseFor(day);
+      if (!course.obstacles.length || !canBeSkied(course)) problems.push(day);
+    }
+    expect(problems).toEqual([]);
   });
 });
 
-describe('timing', () => {
-  const course = createCourse('2026-12-27', bank);
-  it('keeps the clock running through questions and sums everything', () => {
-    const { race, elapsed } = ski(course);
-    expect(race.answerTime).toBeGreaterThan(C.gates * 2 - 0.1);
-    expect(race.total).toBeCloseTo(elapsed, 1);
-    expect(race.total).toBeGreaterThan(40);
-    expect(race.total).toBeLessThan(90);
+describe('skiing', () => {
+  it('gets faster on the way down', () => {
+    const race = new Race({ ...courseFor('2027-01-05'), obstacles: [] });
+    while (race.z < 60) race.step(DT);
+    const early = race.speed;
+    while (!race.finished) race.step(DT);
+    expect(race.speed).toBeGreaterThan(early + 8);
   });
-  it('charges for wrong, late and missed gates', () => {
-    expect(ski(course, { pick: 'wrong' }).race.penalty).toBe(C.gates * C.wrongPenalty);
-    expect(ski(course, { think: 99 }).race.results).toEqual(Array(C.gates).fill('late'));
-    const { race } = ski(course, { steer: false });
-    expect(race.results).toContain('missed');
+  it('gives letters only for gates the skier went through', () => {
+    const course = { ...courseFor('2027-01-05'), obstacles: [] };
+    const race = new Race(course);
+    race.x = course.gates[0]!.x;
+    while (race.got.length < 1) race.step(DT);
+    race.x = -course.gates[1]!.x;
+    while (race.got.length < 2) race.step(DT);
+    expect(race.letters.slice(0, 3)).toEqual([course.gates[0]!.letter, null, null]);
   });
-  it('makes guessing better than skipping a gate', () => expect(C.missPenalty).toBeGreaterThan(C.wrongPenalty));
-});
-
-describe('sharing', () => {
-  it('formats times', () => {
-    expect(formatTime(65.04)).toBe('1:05.0');
-    expect(formatTime(59.96)).toBe('1:00.0');
+  it('slows down and loses steering in a crash', () => {
+    const race = new Race({ ...courseFor('2027-01-05'), obstacles: [{ x: 0, z: 30, kind: 'tree' }] });
+    while (!race.crashTimer) race.step(DT);
+    const { x, speed } = race;
+    race.steer = 1;
+    for (let i = 0; i < 60; i++) race.step(DT);
+    expect(speed).toBeLessThan(C.startSpeed * 0.6);
+    expect(race.x).toBeCloseTo(x);
   });
-  it('gives nothing away', () =>
-    expect(shareText('2026-12-27', 62.4, ['right', 'wrong', 'missed'])).toBe(
-      'SkiPoll 2026-12-27\n⛷️ 1:02.4 · 1/3 right\n🟩🟥⬜',
-    ));
 });

@@ -1,66 +1,66 @@
 import './style.css';
-import csv from '../questions.csv?raw';
 import { CONFIG as C } from './config';
 import { createCourse } from './course';
-import { DailyRuns, untilTomorrow } from './daily';
+import { DailyRuns, untilTomorrow, type Game } from './daily';
 import { getStats, History } from './history';
-import { loadQuestions } from './questions';
 import { dateKey } from './random';
-import { Race, type GateResult, type RaceEvent } from './race';
+import { Race, type RaceEvent } from './race';
 import { Scene } from './scene';
-import { formatTime, shareText } from './share';
+import { shareText } from './share';
+import { isWord, scoreGuess, WORD_LENGTH, wordFor, type Mark } from './words';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 const STEP = 1 / 120;
-/** Ignore taps this soon after a question appears: they were meant for steering. */
-const TAP_GUARD_MS = 250;
-
-const { questions, problems } = loadQuestions(csv);
-if (problems.length) console.warn('questions.csv:\n' + problems.join('\n'));
+const KEYBOARD = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
+const SAYS: Record<Mark, string> = { right: 'right place', near: 'in the word, wrong place', no: 'not in the word' };
+/** Long enough to see the last guess marked before the result covers it. */
+const REVEAL_MS = 1500;
 
 const scene = new Scene($<HTMLCanvasElement>('slope'));
 const runs = new DailyRuns(() => localStorage);
 const past = new History(() => localStorage);
-const LEVELS = ['', 'easy', 'medium', 'hard'];
 let day = dateKey(new Date());
-let race = runs.load(day) ?? new Race(createCourse(day, questions));
-let mode: 'start' | 'countdown' | 'racing' | 'done' = 'start';
+let game = newGame();
+let typed = '';
+let mode: 'start' | 'countdown' | 'racing' | 'word' | 'reveal' | 'done' = 'start';
 let countdown = 0;
-let askedAt = 0;
 let toastTimer = 0;
 
-$('p-wrong').textContent = String(C.wrongPenalty);
-$('p-miss').textContent = String(C.missPenalty);
+function newGame(): Game {
+  return { race: new Race(createCourse(day, wordFor(day))), guesses: [] };
+}
+const word = () => game.race.course.word;
+const collected = () => game.race.letters.filter((l) => l !== null);
+const solved = () => game.guesses.at(-1) === word();
+const over = () => solved() || game.guesses.length >= C.guesses;
+const save = () => runs.save(day, game);
 
-/** Shows today's result if the run is used up, or else the start screen. */
+/** Shows whatever today's game is up to: the start, the word or the result. */
 function open() {
   day = dateKey(new Date());
   const saved = runs.load(day);
-  race = saved ?? new Race(createCourse(day, questions));
+  game = saved ?? newGame();
+  typed = '';
   scene.reset();
-  if (race.finished) return finish();
+  $('hud').hidden = $('word').hidden = $('done').hidden = $('start').hidden = true;
+  if (game.race.finished) return over() ? finish() : openWord();
   mode = 'start';
   $('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
   const { streak } = getStats(past.all(), day);
   $('streak').textContent = streak ? `${streak}-day streak` : '';
   $('go').textContent = saved ? "Continue today's run" : "Start today's run";
-  $('done').hidden = $('hud').hidden = true;
   $('start').hidden = false;
 }
 
 function begin() {
-  // Read the saved run again: it may have been started or finished in another tab.
+  // Read the saved game again: it may have been started or finished in another tab.
   open();
-  if (race.finished) return;
-  runs.save(day, race);
+  if (game.race.finished) return;
+  save();
   held.clear();
-  $('start').hidden = $('done').hidden = true;
-  $('share').hidden = true;
-  $('copy').textContent = 'Copy result';
+  $('start').hidden = true;
   $('hud').hidden = false;
-  $('marks').innerHTML = race.course.gates.map((_, i) => `<li class="${race.results[i] ?? ''}"></li>`).join('');
-  $('penalty').textContent = race.penalty ? `+${race.penalty}s` : '';
-  $('clock').textContent = formatTime(race.total);
+  showLetters();
   (document.activeElement as HTMLElement | null)?.blur();
   mode = 'countdown';
   countdown = 2.4;
@@ -70,88 +70,124 @@ function toast(text: string, tone: 'good' | 'bad') {
   $('toast').textContent = text;
   $('toast').className = `on ${tone}`;
   clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => $('toast').classList.remove('on'), 2200);
+  toastTimer = window.setTimeout(() => $('toast').classList.remove('on'), 1600);
 }
 
-function showQuestion() {
-  const { question } = race.course.gates[race.gateIndex]!;
-  // Runs saved before difficulty existed have none.
-  $('topic').textContent = [question.category, LEVELS[question.difficulty]].filter(Boolean).join(', ');
-  $('question').textContent = question.text;
-  $('options').replaceChildren(
-    ...question.options.map((text, i) => {
-      const button = document.createElement('button');
-      const key = document.createElement('kbd');
-      key.textContent = String(i + 1);
-      button.append(key, text);
-      button.onclick = () => choose(i);
-      return button;
-    }),
-  );
-  askedAt = performance.now();
-  $('toast').classList.remove('on');
-  $('ask').hidden = false;
+function showLetters() {
+  const { race } = game;
+  $('hud').innerHTML = race.letters
+    .map((letter, i) => {
+      const state = letter ? 'near' : i < race.got.length ? 'missed' : '';
+      return `<li class="${state}" aria-label="${letter ?? (state ? 'missed' : 'not reached')}">${letter ?? (state ? '–' : '')}</li>`;
+    })
+    .join('');
 }
-
-function choose(option: number) {
-  if (mode === 'racing' && race.asking && performance.now() - askedAt > TAP_GUARD_MS) handle(race.answer(option));
-}
-
-const NAMES: Record<GateResult, string> = { right: 'Right', wrong: 'Wrong', late: 'Out of time', missed: 'Missed gate' };
 
 function handle(events: RaceEvent[]) {
-  if (events.length) runs.save(day, race);
   for (const e of events) {
-    if (e.type === 'question') showQuestion();
-    if (e.type === 'crash') toast('Crash! You lost speed.', 'bad');
+    if (e.type === 'crash') toast('Crash!', 'bad');
     if (e.type === 'gate') {
-      $('ask').hidden = true;
-      $('marks').children[e.gate]!.className = e.result;
-      const { question } = race.course.gates[e.gate]!;
-      if (e.result === 'right') toast('Right! Speed boost.', 'good');
-      else if (e.result === 'missed') toast(`Missed gate: +${C.missPenalty}s`, 'bad');
-      else toast(`${NAMES[e.result]}: +${C.wrongPenalty}s. It's ${question.options[question.correct]}.`, 'bad');
-      $('penalty').textContent = race.penalty ? `+${race.penalty}s` : '';
+      showLetters();
+      if (e.got) toast(`You got ${game.race.letters[e.gate]!.toUpperCase()}`, 'good');
+      else toast('Missed gate', 'bad');
     }
-    if (e.type === 'finish') finish();
+    if (e.type === 'finish') openWord();
   }
+  if (events.length) save();
+}
+
+function openWord() {
+  mode = 'word';
+  $('hud').hidden = true;
+  const letters = collected().sort();
+  $('have').textContent = letters.length
+    ? `Today's word has ${letters.length === 1 ? 'this letter' : `these ${letters.length} letters`}`
+    : 'No letters today. You can still find the word!';
+  $('letters').innerHTML = letters.map((l) => `<li class="near">${l}</li>`).join('');
+  $('word').hidden = false;
+  showBoard();
+}
+
+const tile = (letter: string, mark?: Mark) =>
+  `<i class="${mark ?? (letter ? 'typed' : '')}"${mark ? ` role="img" aria-label="${letter}, ${SAYS[mark]}"` : ''}>${letter}</i>`;
+const guessRow = (guess: string) => scoreGuess(guess, word()).map((mark, i) => tile(guess[i]!, mark)).join('');
+
+function showBoard(fresh = false) {
+  const { guesses } = game;
+  $('board').innerHTML = Array.from({ length: C.guesses }, (_, row) => {
+    const guess = guesses[row];
+    if (guess) return `<div class="${fresh && row === guesses.length - 1 ? 'fresh' : ''}">${guessRow(guess)}</div>`;
+    const text = row === guesses.length ? typed : '';
+    return `<div>${Array.from({ length: WORD_LENGTH }, (_, i) => tile(text[i] ?? '')).join('')}</div>`;
+  }).join('');
+  showKeys();
+}
+
+/** Collected letters start out marked, because the player already knows they are in the word. */
+function showKeys() {
+  const best = new Map<string, Mark>(collected().map((l) => [l, 'near']));
+  for (const guess of game.guesses)
+    scoreGuess(guess, word()).forEach((mark, i) => {
+      const letter = guess[i]!;
+      if (mark === 'right' || !best.has(letter) || (mark === 'near' && best.get(letter) === 'no')) best.set(letter, mark);
+    });
+  const key = (k: string, label = k) => {
+    const mark = best.get(k);
+    return `<button data-key="${k}" class="${mark ?? ''}" aria-label="${mark ? `${k}, ${SAYS[mark]}` : k}">${label}</button>`;
+  };
+  $('keys').innerHTML = KEYBOARD.map((row, i) => {
+    const keys = Array.from(row, (k) => key(k)).join('');
+    return `<div>${i === 2 ? key('enter', 'Enter') + keys + key('backspace', 'Del') : keys}</div>`;
+  }).join('');
+}
+
+function type(key: string) {
+  if (mode !== 'word') return;
+  if (key === 'enter') return guess();
+  if (key === 'backspace') typed = typed.slice(0, -1);
+  else if (typed.length < WORD_LENGTH) typed += key;
+  showBoard();
+}
+
+function guess() {
+  // Another tab may have used some guesses.
+  const saved = runs.load(day);
+  if (saved && saved.guesses.length > game.guesses.length) return open();
+  const problem =
+    typed.length < WORD_LENGTH ? 'Needs eight letters' : !isWord(typed) ? 'Not in the word list' : game.guesses.includes(typed) ? 'Already tried' : '';
+  if (problem) {
+    toast(problem, 'bad');
+    const row = $('board').children[game.guesses.length]!;
+    row.classList.remove('shake');
+    void (row as HTMLElement).offsetWidth; // Restarts the animation.
+    row.classList.add('shake');
+    return;
+  }
+  game.guesses.push(typed);
+  typed = '';
+  save();
+  showBoard(true);
+  if (!over()) return;
+  mode = 'reveal';
+  setTimeout(finish, REVEAL_MS);
 }
 
 function finish() {
   mode = 'done';
-  $('hud').hidden = $('start').hidden = true;
-  showNext();
+  $('hud').hidden = $('start').hidden = $('word').hidden = true;
   $('toast').classList.remove('on');
-  $('total').textContent = formatTime(race.total);
-  const parts: [string, number, string][] = [
-    ['Skiing', race.skiTime, ''],
-    ['Answering', race.answerTime, ''],
-    ['Penalties', race.penalty, 'pen'],
-  ];
-  $('split').innerHTML = parts
-    .map(([name, s, cls]) => `<div class="${cls}"><span>${name}</span><i style="width:${(s / race.total) * 100}%"></i><span>${s.toFixed(1)}s</span></div>`)
-    .join('');
-  past.add({ day, total: race.total, right: race.results.filter((r) => r === 'right').length });
+  const letters = collected().length;
+  const count = game.guesses.length;
+  past.add({ day, solved: solved(), guesses: count, letters });
+  $('verdict').textContent = solved() ? 'You found the word' : 'Out of guesses. The word was';
+  $('answer').textContent = word();
+  $('score').innerHTML =
+    `<span><b>${solved() ? count : 'X'}/${C.guesses}</b> guesses</span><span><b>${letters}/${C.gates}</b> letters collected</span>`;
+  $('final').innerHTML = game.guesses.map((g) => `<div>${guessRow(g)}</div>`).join('');
+  $('copy').textContent = 'Copy result';
+  $('share').hidden = true;
+  showNext();
   showStats();
-  $('review').replaceChildren(
-    ...race.course.gates.map(({ question }, i) => {
-      const row = document.createElement('li');
-      const mark = document.createElement('i');
-      const text = document.createElement('span');
-      const answer = document.createElement('b');
-      const result = race.results[i]!;
-      mark.className = result;
-      mark.title = NAMES[result];
-      // A missed question stays hidden: the player never saw it.
-      if (result === 'missed') text.textContent = 'Missed gate';
-      else {
-        answer.textContent = question.options[question.correct]!;
-        text.append(`${question.text} `, answer);
-      }
-      row.append(mark, text);
-      return row;
-    }),
-  );
   $('done').hidden = false;
   $('done').scrollTop = 0;
 }
@@ -166,28 +202,33 @@ function showNext() {
 }
 
 function showStats() {
-  const { streak, best, average, recent } = getStats(past.all(), day);
+  const stats = getStats(past.all(), day);
   const facts = [
-    ['Day streak', String(streak)],
-    ['Best time', formatTime(best)],
-    ['Average', formatTime(average)],
+    ['Day streak', stats.streak],
+    ['Solved', `${stats.solved} of ${stats.played}`],
+    ['Avg letters', stats.letters.toFixed(1)],
   ];
   $('stats').innerHTML = facts.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('');
-  // One run is not a trend yet.
-  $('recent').hidden = recent.length < 2;
-  const slowest = Math.max(...recent.map((r) => r.total));
-  $('recent').querySelector('ol')!.innerHTML = recent
-    .map((r) => {
-      const [y, m, d] = r.day.split('-').map(Number);
-      const date = new Date(y!, m! - 1, d!);
-      const label = `${date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}: ${formatTime(r.total)}, ${r.right} right`;
-      return `<li class="${r.day === day ? 'now' : ''}" title="${label}">${formatTime(r.total).slice(0, -2)}<i style="height:${(r.total / slowest) * 60}px"></i>${m}/${d}</li>`;
+  // One game is not a pattern yet.
+  $('spread').hidden = stats.played < 2 || !stats.solved;
+  const most = Math.max(1, ...stats.spread);
+  $('spread').querySelector('ol')!.innerHTML = stats.spread
+    .map((n, i) => {
+      const now = solved() && game.guesses.length === i + 1;
+      return `<li class="${now ? 'now' : ''}"><span>${i + 1}</span><div><i style="width:${(n / most) * 100}%"></i><span>${n}</span></div></li>`;
     })
     .join('');
 }
 
 async function copy() {
-  const text = shareText(day, race.total, race.results, getStats(past.all(), day).streak, import.meta.env.VITE_SITE_URL);
+  const text = shareText({
+    day,
+    word: word(),
+    guesses: game.guesses,
+    letters: collected().length,
+    streak: getStats(past.all(), day).streak,
+    link: import.meta.env.VITE_SITE_URL,
+  });
   try {
     await navigator.clipboard.writeText(text);
     $('copy').textContent = 'Copied';
@@ -205,6 +246,10 @@ async function copy() {
 $('go').onclick = begin;
 $('copy').onclick = copy;
 $('fresh').onclick = open;
+$('keys').onclick = (e) => {
+  const key = (e.target as HTMLElement).closest('button')?.dataset.key;
+  if (key) type(key);
+};
 
 /** Active steering inputs, newest last, so sliding between keys feels right. */
 const held = new Map<string | number, -1 | 1>();
@@ -215,11 +260,17 @@ const press = (id: string | number, dir: -1 | 1) => {
 };
 addEventListener('keydown', (e) => {
   const dir = KEYS[e.code];
-  if (dir && mode !== 'done') {
+  if (dir && (mode === 'countdown' || mode === 'racing')) {
     e.preventDefault();
     if (!e.repeat) press(e.code, dir);
   }
-  if (!e.repeat && ['1', '2', '3'].includes(e.key)) choose(Number(e.key) - 1);
+  if (mode !== 'word' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (/^([a-z]|enter|backspace)$/.test(key)) {
+    // Stops Enter from also pressing whichever on-screen key was tapped last.
+    e.preventDefault();
+    if (key === 'backspace' || !e.repeat) type(key);
+  }
 });
 addEventListener('keyup', (e) => held.delete(e.code));
 addEventListener('blur', () => held.clear());
@@ -238,8 +289,7 @@ for (const type of ['pointerup', 'pointercancel'] as const)
 let last = performance.now();
 let spare = 0;
 function frame(now: number) {
-  const elapsed = (now - last) / 1000;
-  const dt = Math.min(0.25, elapsed);
+  const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   if (mode === 'countdown') {
     countdown -= dt;
@@ -247,33 +297,28 @@ function frame(now: number) {
     if (countdown <= 0) {
       mode = 'racing';
       spare = 0;
-      if (race.asking) showQuestion();
     }
   }
   if (mode === 'racing') {
-    race.steer = [...held.values()].at(-1) ?? 0;
+    game.race.steer = [...held.values()].at(-1) ?? 0;
     spare += dt;
-    // The browser stops drawing hidden tabs. Charge that time, so leaving to look up an answer never helps.
-    if (elapsed > dt) handle(race.wait(elapsed - dt));
     while (spare >= STEP && mode === 'racing') {
       spare -= STEP;
-      handle(race.step(STEP));
+      handle(game.race.step(STEP));
     }
-    $('clock').textContent = formatTime(race.total);
-    if (race.asking) ($('left').firstElementChild as HTMLElement).style.transform = `scaleX(${race.questionLeft / C.answerSeconds})`;
   }
-  scene.draw(race, dt);
+  scene.draw(game.race, dt);
   requestAnimationFrame(frame);
 }
 open();
 requestAnimationFrame(frame);
 
-addEventListener('pagehide', () => mode === 'racing' && runs.save(day, race));
+addEventListener('pagehide', () => mode === 'racing' && save());
 setInterval(() => {
-  if (mode === 'racing') runs.save(day, race);
+  if (mode === 'racing') save();
   else if (mode === 'done') showNext();
   else if (mode === 'start' && dateKey(new Date()) !== day) open();
 }, 1000);
 
 // While developing, run resetToday() in the browser console to play again.
-if (import.meta.env.DEV) Object.assign(window, { currentRace: () => race, resetToday: () => (runs.clear(), open()) });
+if (import.meta.env.DEV) Object.assign(window, { currentGame: () => game, resetToday: () => (runs.clear(), open()) });
