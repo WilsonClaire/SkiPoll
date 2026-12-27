@@ -22,8 +22,8 @@ See: .planning/PROJECT.md (updated 2026-12-27)
 
 Phase: 1 of 3 (Playable run)
 Plan: 1 of 1 in current phase
-Status: In progress
-Last activity: 2026-12-27 - Project initialized, Phase 1 planned
+Status: Built, waiting for owner playtest
+Last activity: 2026-12-27 - Phase 1 built and tested in a browser
 
 Progress: [░░░░░░░░░░] 0%
 
@@ -39,10 +39,11 @@ See the Key Decisions table in PROJECT.md.
 
 ### Blockers/Concerns
 
-None yet.
+- See Known gaps in 01-UAT.md
 
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Phase 1 planned, about to build
-Resume file: None
+Stopped at: Task 4 of plan 01-01, the owner playtest
+Resume file: .planning/phases/01-playable-run/01-UAT.md
+Next action: Record the owner's feedback in 01-UAT.md, fix it, then close Phase 1 and discuss Phase 2

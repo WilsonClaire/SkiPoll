@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trivia slalom</title>
+<meta name="claude:search" content="A daily ski racing game played in the browser. The player steers a skier down a sunset slope with the arrow keys or by touch and answers a multiple-choice trivia question in slow motion at each of eight gates. Skiing, answering and penalties add up to one total time that can be copied and shared, in the spirit of Wordle and SkiFree.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700;800&family=Lilita+One&display=swap">
+</head>
+<body>
+<canvas id="slope" aria-label="Ski slope"></canvas>
+
+<div id="hud" hidden>
+  <div><strong id="clock">0:00.0</strong><span id="penalty"></span></div>
+  <ol id="marks" aria-label="Gates"></ol>
+</div>
+
+<div id="toast" role="status"></div>
+<div id="count" aria-hidden="true"></div>
+
+<section id="ask" hidden aria-live="assertive">
+  <div id="left"><i></i></div>
+  <p id="topic"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</section>
+
+<main id="start">
+  <h1>Trivia slalom</h1>
+  <div class="sheet">
+    <p id="today"></p>
+    <ul>
+      <li><b>Steer</b> with the arrow keys, or hold the left or right side of the slope.</li>
+      <li><b>Ski between the poles</b> to get a question. The slope slows down, but the clock doesn't.</li>
+      <li><b>Wrong or late</b> adds <span id="p-wrong"></span> seconds. <b>Missing a gate</b> adds <span id="p-miss"></span>.</li>
+    </ul>
+    <button id="go" class="main">Start today's run</button>
+  </div>
+</main>
+
+<section id="done" hidden>
+  <div class="sheet">
+    <h2>Your time</h2>
+    <p id="total"></p>
+    <div id="split"></div>
+    <ol id="review"></ol>
+    <div class="row">
+      <button id="copy" class="main">Copy result</button>
+      <button id="again">Ski it again</button>
+    </div>
+    <textarea id="share" rows="3" readonly hidden aria-label="Result to copy"></textarea>
+  </div>
+</section>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
