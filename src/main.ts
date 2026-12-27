@@ -3,6 +3,7 @@ import csv from '../questions.csv?raw';
 import { CONFIG as C } from './config';
 import { createCourse } from './course';
 import { DailyRuns, untilTomorrow } from './daily';
+import { getStats, History } from './history';
 import { loadQuestions } from './questions';
 import { dateKey } from './random';
 import { Race, type GateResult, type RaceEvent } from './race';
@@ -19,6 +20,8 @@ if (problems.length) console.warn('questions.csv:\n' + problems.join('\n'));
 
 const scene = new Scene($<HTMLCanvasElement>('slope'));
 const runs = new DailyRuns(() => localStorage);
+const past = new History(() => localStorage);
+const LEVELS = ['', 'easy', 'medium', 'hard'];
 let day = dateKey(new Date());
 let race = runs.load(day) ?? new Race(createCourse(day, questions));
 let mode: 'start' | 'countdown' | 'racing' | 'done' = 'start';
@@ -38,6 +41,8 @@ function open() {
   if (race.finished) return finish();
   mode = 'start';
   $('today').textContent = new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+  const { streak } = getStats(past.all(), day);
+  $('streak').textContent = streak ? `${streak}-day streak` : '';
   $('go').textContent = saved ? "Continue today's run" : "Start today's run";
   $('done').hidden = $('hud').hidden = true;
   $('start').hidden = false;
@@ -70,7 +75,8 @@ function toast(text: string, tone: 'good' | 'bad') {
 
 function showQuestion() {
   const { question } = race.course.gates[race.gateIndex]!;
-  $('topic').textContent = question.category;
+  // Runs saved before difficulty existed have none.
+  $('topic').textContent = [question.category, LEVELS[question.difficulty]].filter(Boolean).join(', ');
   $('question').textContent = question.text;
   $('options').replaceChildren(
     ...question.options.map((text, i) => {
@@ -125,6 +131,8 @@ function finish() {
   $('split').innerHTML = parts
     .map(([name, s, cls]) => `<div class="${cls}"><span>${name}</span><i style="width:${(s / race.total) * 100}%"></i><span>${s.toFixed(1)}s</span></div>`)
     .join('');
+  past.add({ day, total: race.total, right: race.results.filter((r) => r === 'right').length });
+  showStats();
   $('review').replaceChildren(
     ...race.course.gates.map(({ question }, i) => {
       const row = document.createElement('li');
@@ -148,8 +156,29 @@ function finish() {
   $('done').scrollTop = 0;
 }
 
+function showStats() {
+  const { streak, best, average, recent } = getStats(past.all(), day);
+  const facts = [
+    ['Day streak', String(streak)],
+    ['Best time', formatTime(best)],
+    ['Average', formatTime(average)],
+  ];
+  $('stats').innerHTML = facts.map(([name, value]) => `<div><dt>${name}</dt><dd>${value}</dd></div>`).join('');
+  // One run is not a trend yet.
+  $('recent').hidden = recent.length < 2;
+  const slowest = Math.max(...recent.map((r) => r.total));
+  $('recent').querySelector('ol')!.innerHTML = recent
+    .map((r) => {
+      const [y, m, d] = r.day.split('-').map(Number);
+      const date = new Date(y!, m! - 1, d!);
+      const label = `${date.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}: ${formatTime(r.total)}, ${r.right} right`;
+      return `<li class="${r.day === day ? 'now' : ''}" title="${label}">${formatTime(r.total).slice(0, -2)}<i style="height:${(r.total / slowest) * 60}px"></i>${m}/${d}</li>`;
+    })
+    .join('');
+}
+
 async function copy() {
-  const text = shareText(day, race.total, race.results);
+  const text = shareText(day, race.total, race.results, getStats(past.all(), day).streak);
   try {
     await navigator.clipboard.writeText(text);
     $('copy').textContent = 'Copied';

@@ -1,10 +1,10 @@
 ---
 gsd_state_version: '1.0'
-status: planning
+status: executing
 progress:
   total_phases: 3
   completed_phases: 1
-  total_plans: 1
+  total_plans: 2
   completed_plans: 1
   percent: 33
 ---
@@ -21,9 +21,9 @@ See: .planning/PROJECT.md (updated 2026-12-27)
 ## Current Position
 
 Phase: 2 of 3 (Daily habit)
-Plan: Not planned yet
-Status: Ready to discuss
-Last activity: 2026-12-27 - Phase 1 approved by the owner and closed
+Plan: 1 of 1 in current phase
+Status: Built, waiting for owner review
+Last activity: 2026-12-27 - Phase 2 built and tested in a browser
 
 Progress: [███░░░░░░░] 33%
 
@@ -35,7 +35,7 @@ See the Key Decisions table in PROJECT.md.
 
 ### Pending Todos
 
-- Owner to write the real question sets in questions.csv
+- Owner to check, edit or replace the draft questions in questions.csv
 
 ### Blockers/Concerns
 
@@ -44,6 +44,6 @@ See the Key Decisions table in PROJECT.md.
 ## Session Continuity
 
 Last session: 2026-12-27
-Stopped at: Phase 1 complete
-Resume file: None
-Next action: Discuss Phase 2 (streaks, history, question bank with no repeats for two weeks)
+Stopped at: Task 4 of plan 02-01, the owner review
+Resume file: .planning/phases/02-daily-habit/02-UAT.md
+Next action: Record the owner's review in 02-UAT.md, fix it, close Phase 2, then discuss Phase 3

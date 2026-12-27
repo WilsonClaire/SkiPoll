@@ -34,7 +34,10 @@ Plans:
 **Success Criteria** (what must be TRUE):
   1. Streak and past times survive closing the browser
   2. No question repeats within two weeks
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 02-01: History, streaks, difficulty and question bank
 
 ### Phase 3: Playtest and launch
 **Goal**: Strangers can play it from a link, and the repo explains the product thinking
@@ -51,5 +54,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Playable run | 1/1 | Complete | 2026-12-27 |
-| 2. Daily habit | 0/TBD | Not started | - |
+| 2. Daily habit | 0/1 | In review | - |
 | 3. Playtest and launch | 0/TBD | Not started | - |
